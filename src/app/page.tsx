@@ -5,53 +5,7 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import AITutorPanel from '@/components/AITutorPanel';
 import { useStore } from '@/store/useStore';
-import { FORMULA_SHEET, FLASHCARDS, type CourseCode } from '@/lib/scienceverseData';
-import { ArrowUpRight } from 'lucide-react';
-
-const syllabus: Array<{
-  num: string;
-  code: CourseCode;
-  subject: string;
-  title: string;
-  href: string;
-  accent: string;
-  summary: string;
-  topics: string;
-}> = [
-  {
-    num: '01',
-    code: 'cell-explorer',
-    subject: 'Biology',
-    title: 'Cell Explorer (Animal & Plant)',
-    href: '/cell-explorer',
-    accent: 'text-[#265947]',
-    summary:
-      'Interactive 3D eukaryotic cell model with toggleable Animal and Plant modes, clickable organelles, audio narration, comparison matrix, and a 5-question quiz.',
-    topics: 'Nucleus · Mitochondria · Chloroplast · Cell Wall · ER · Golgi',
-  },
-  {
-    num: '02',
-    code: 'physics-lab',
-    subject: 'Physics',
-    title: 'Classical Mechanics Lab',
-    href: '/physics-lab',
-    accent: 'text-[#234e70]',
-    summary:
-      'Run projectile motion, pendulum, and free-fall simulations with live parameter equations, Earth/Moon/Jupiter presets, kinematics plots, and run snapshots.',
-    topics: 'Projectile Range · Pendulum Period · Free Fall · Velocity Plots',
-  },
-  {
-    num: '03',
-    code: 'ds-visualizer',
-    subject: 'Computer Science',
-    title: 'Data Structures & Trees',
-    href: '/ds-visualizer',
-    accent: 'text-[#5c3d2e]',
-    summary:
-      'Step through insertion, deletion, search, and BST traversals (In-Order, Pre-Order, Post-Order) with balanced vs. skewed presets and Big-O tables.',
-    topics: 'Array · Stack · Queue · Linked List · Binary Search Tree',
-  },
-];
+import { ArrowRight, Layers, BarChart3 } from 'lucide-react';
 
 export default function HomePage() {
   const { hydrated, hydrate, quizAttempts, unlockedBadgeCodes } = useStore();
@@ -60,201 +14,195 @@ export default function HomePage() {
     if (!hydrated) hydrate();
   }, [hydrated, hydrate]);
 
+  const bestFor = (code: string) => {
+    const list = quizAttempts.filter((a) => a.course_code === code);
+    if (list.length === 0) return null;
+    return Math.max(...list.map((a) => Math.round((a.score / a.total) * 100)));
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#f6f4ef]">
+    <div className="min-h-screen flex flex-col bg-white">
       <Header />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16 space-y-16">
-        {/* Editorial Masthead Hero */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 rule-b items-end">
-          <div className="lg:col-span-8 space-y-5">
-            <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#71717a]">
-              Final Year Project · Interactive Edition
-            </p>
-            <h1 className="font-serif-display text-4xl sm:text-5xl md:text-[56px] leading-[1.08] tracking-tight text-[#18181b]">
-              An interactive lab notebook for Biology, Physics &amp; Computer Science.
-            </h1>
-            <p className="text-base text-[#4a4a50] leading-relaxed max-w-xl">
-              Explore core scientific concepts directly in the browser through working simulations, visual algorithm traces, flashcards, and quick diagnostics — with no account required.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                href="/cell-explorer"
-                className="px-5 py-2.5 bg-[#1b365d] hover:bg-[#132744] text-white text-sm font-medium rounded-sm transition-colors"
-              >
-                Start Lab 01
-              </Link>
-              <Link
-                href="/study-hub"
-                className="px-5 py-2.5 bg-white hover:bg-[#eeebe4] text-[#18181b] border border-[#c7c2b6] text-sm font-medium rounded-sm transition-colors"
-              >
-                Flashcards &amp; Formulas
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-4 border-l-0 lg:border-l border-[#d8d4ca] lg:pl-8 space-y-4">
-            <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#71717a]">
-              Contents
-            </div>
-            <dl className="space-y-2.5 text-sm">
-              <div className="flex justify-between rule-b border-[#e7e4dc] pb-2">
-                <dt className="text-[#4a4a50]">Interactive Labs</dt>
-                <dd className="font-mono-tech font-medium text-[#18181b]">03</dd>
-              </div>
-              <div className="flex justify-between rule-b border-[#e7e4dc] pb-2">
-                <dt className="text-[#4a4a50]">Study Flashcards</dt>
-                <dd className="font-mono-tech font-medium text-[#18181b]">{FLASHCARDS.length}</dd>
-              </div>
-              <div className="flex justify-between rule-b border-[#e7e4dc] pb-2">
-                <dt className="text-[#4a4a50]">Reference Equations</dt>
-                <dd className="font-mono-tech font-medium text-[#18181b]">0{FORMULA_SHEET.length}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-[#4a4a50]">Your Badges</dt>
-                <dd className="font-mono-tech font-medium text-[#1b365d]">
-                  {hydrated ? unlockedBadgeCodes.length : 1} / 4
-                </dd>
-              </div>
-            </dl>
-          </div>
+      <main className="flex-1 w-full max-w-6xl mx-auto px-5 md:px-8 py-10 md:py-14 space-y-12">
+        {/* Clean, focused intro */}
+        <section className="max-w-2xl space-y-3">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
+            Learn Science by Doing.
+          </h1>
+          <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
+            Pick a lab below to explore a 3D cell, run physics simulations, or step through data structures. No sign-up needed.
+          </p>
         </section>
 
-        {/* Numbered Module Syllabus */}
-        <section className="space-y-2">
-          <div className="flex items-baseline justify-between pb-4 rule-b">
-            <h2 className="font-serif-display text-2xl sm:text-3xl text-[#18181b]">
-              Laboratory Index
-            </h2>
-            <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#71717a]">
-              Select a module to begin
-            </span>
-          </div>
-
-          <div className="divide-y divide-[#d8d4ca]">
-            {syllabus.map((mod) => {
-              const attempts = quizAttempts.filter((a) => a.course_code === mod.code);
-              const best = attempts.reduce(
-                (m, a) => Math.max(m, Math.round((a.score / a.total) * 100)),
-                0
-              );
-
-              return (
-                <Link
-                  key={mod.code}
-                  href={mod.href}
-                  className="grid grid-cols-1 md:grid-cols-12 gap-4 py-7 group hover:bg-[#efece5]/60 transition-colors -mx-3 px-3 rounded-sm"
-                >
-                  <div className="md:col-span-2 flex md:flex-col justify-between md:justify-start gap-1">
-                    <span className="font-mono-tech text-xs font-medium text-[#71717a]">
-                      LAB {mod.num}
-                    </span>
-                    <span className={`font-mono-tech text-[11px] uppercase tracking-wider font-semibold ${mod.accent}`}>
-                      {mod.subject}
-                    </span>
-                  </div>
-
-                  <div className="md:col-span-7 space-y-2">
-                    <h3 className="font-serif-display text-2xl text-[#18181b] group-hover:text-[#1b365d] transition-colors flex items-center gap-2">
-                      {mod.title}
-                      <ArrowUpRight className="w-4 h-4 text-[#71717a] group-hover:text-[#1b365d] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </h3>
-                    <p className="text-sm text-[#4a4a50] leading-relaxed max-w-2xl">
-                      {mod.summary}
-                    </p>
-                    <p className="font-mono-tech text-[11px] text-[#71717a] pt-1">
-                      {mod.topics}
-                    </p>
-                  </div>
-
-                  <div className="md:col-span-3 flex md:flex-col md:items-end justify-between text-xs">
-                    {attempts.length > 0 ? (
-                      <span className="font-mono-tech text-[#265947] font-medium">
-                        Best quiz: {best}%
-                      </span>
-                    ) : (
-                      <span className="font-mono-tech text-[#71717a]">Not quizzed yet</span>
-                    )}
-                    <span className="text-[#1b365d] font-medium group-hover:underline underline-offset-4">
-                      Open laboratory →
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Reference & Study Tools Preview */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
-          <div className="lg:col-span-7 sheet p-6 sm:p-8 space-y-5">
-            <div className="flex items-baseline justify-between rule-b border-[#e7e4dc] pb-3">
-              <h2 className="font-serif-display text-xl text-[#18181b]">
-                Selected Equations
-              </h2>
-              <Link
-                href="/study-hub"
-                className="font-mono-tech text-[11px] text-[#1b365d] hover:underline underline-offset-4"
-              >
-                Full reference →
-              </Link>
+        {/* 3 Clear Visual Subject Cards */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Biology */}
+          <Link
+            href="/cell-explorer"
+            className="group rounded-2xl border border-gray-200 bg-white overflow-hidden hover:border-green-600 hover:shadow-md transition-all flex flex-col"
+          >
+            <div className="h-44 bg-[#eef8f2] flex items-center justify-center relative">
+              <svg viewBox="0 0 220 140" className="w-48 h-32">
+                <ellipse cx="110" cy="70" rx="74" ry="48" fill="#ffffff" stroke="#15803d" strokeWidth="2.5" />
+                <circle cx="96" cy="68" r="22" fill="#dcfce7" stroke="#15803d" strokeWidth="2" />
+                <circle cx="96" cy="68" r="8" fill="#15803d" />
+                <ellipse cx="145" cy="52" rx="16" ry="8" transform="rotate(-20 145 52)" fill="#86efac" stroke="#15803d" strokeWidth="1.5" />
+                <ellipse cx="138" cy="92" rx="14" ry="7" transform="rotate(15 138 92)" fill="#86efac" stroke="#15803d" strokeWidth="1.5" />
+                <circle cx="56" cy="64" r="3" fill="#15803d" />
+                <circle cx="64" cy="88" r="3" fill="#15803d" />
+                <circle cx="122" cy="40" r="2.5" fill="#15803d" />
+              </svg>
+              {bestFor('cell-explorer') !== null && (
+                <span className="absolute top-3 right-3 text-[11px] font-semibold bg-white text-green-700 border border-green-200 px-2.5 py-0.5 rounded-full">
+                  Best {bestFor('cell-explorer')}%
+                </span>
+              )}
             </div>
-            <div className="divide-y divide-[#e7e4dc]">
-              {FORMULA_SHEET.slice(0, 4).map((f) => (
-                <div
-                  key={f.name}
-                  className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-                >
-                  <div>
-                    <div className="text-sm font-medium text-[#18181b]">{f.name}</div>
-                    <div className="text-xs text-[#71717a]">{f.subject}</div>
-                  </div>
-                  <code className="font-mono-tech text-xs bg-[#f6f4ef] border border-[#e7e4dc] px-2.5 py-1 rounded-sm text-[#1b365d] shrink-0">
-                    {f.expression}
-                  </code>
+            <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+              <div className="space-y-1.5">
+                <div className="text-xs font-semibold text-green-700 uppercase tracking-wide">
+                  Biology
                 </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 sheet p-6 sm:p-8 flex flex-col justify-between gap-6">
-            <div className="space-y-3">
-              <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#71717a]">
-                Companion Tools
+                <h2 className="text-xl font-bold text-gray-900">Cell Explorer</h2>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Rotate a 3D Animal or Plant cell, click organelles, listen to explanations, and take a quiz.
+                </p>
               </div>
-              <h2 className="font-serif-display text-xl text-[#18181b]">
-                Study Hub &amp; Progress Tracker
-              </h2>
-              <p className="text-sm text-[#4a4a50] leading-relaxed">
-                Practice with flip-style flashcards across all three subjects, keep a focused Pomodoro study timer running beside your lab notes, and review quiz diagnostics saved locally in your browser.
-              </p>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-green-700 group-hover:gap-2.5 transition-all">
+                Open Biology Lab <ArrowRight className="w-4 h-4" />
+              </span>
             </div>
+          </Link>
 
-            <div className="flex flex-col gap-2.5">
-              <Link
-                href="/study-hub"
-                className="flex items-center justify-between px-4 py-3 border border-[#d8d4ca] rounded-sm bg-[#faf9f5] hover:bg-[#eeebe4] text-sm font-medium text-[#18181b] transition-colors"
-              >
-                <span>Open Study Hub (Flashcards &amp; Timer)</span>
-                <span className="font-mono-tech text-xs text-[#71717a]">→</span>
-              </Link>
-              <Link
-                href="/dashboard"
-                className="flex items-center justify-between px-4 py-3 border border-[#d8d4ca] rounded-sm bg-[#faf9f5] hover:bg-[#eeebe4] text-sm font-medium text-[#18181b] transition-colors"
-              >
-                <span>View Progress &amp; Quiz Diagnostics</span>
-                <span className="font-mono-tech text-xs text-[#71717a]">→</span>
-              </Link>
+          {/* Physics */}
+          <Link
+            href="/physics-lab"
+            className="group rounded-2xl border border-gray-200 bg-white overflow-hidden hover:border-blue-600 hover:shadow-md transition-all flex flex-col"
+          >
+            <div className="h-44 bg-[#eff6ff] flex items-center justify-center relative">
+              <svg viewBox="0 0 220 140" className="w-48 h-32">
+                <line x1="22" y1="112" x2="198" y2="112" stroke="#93c5fd" strokeWidth="2" />
+                <path
+                  d="M 30 112 Q 110 10 190 112"
+                  fill="none"
+                  stroke="#2563eb"
+                  strokeWidth="2.5"
+                  strokeDasharray="6 5"
+                />
+                <circle cx="30" cy="112" r="5" fill="#1e3a8a" />
+                <circle cx="110" cy="61" r="8" fill="#2563eb" />
+                <line x1="110" y1="61" x2="146" y2="61" stroke="#2563eb" strokeWidth="2" />
+                <polygon points="146,56 154,61 146,66" fill="#2563eb" />
+                <circle cx="190" cy="112" r="5" fill="#93c5fd" stroke="#2563eb" strokeWidth="1.5" />
+              </svg>
+              {bestFor('physics-lab') !== null && (
+                <span className="absolute top-3 right-3 text-[11px] font-semibold bg-white text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full">
+                  Best {bestFor('physics-lab')}%
+                </span>
+              )}
             </div>
-          </div>
+            <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+              <div className="space-y-1.5">
+                <div className="text-xs font-semibold text-blue-700 uppercase tracking-wide">
+                  Physics
+                </div>
+                <h2 className="text-xl font-bold text-gray-900">Motion Lab</h2>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Simulate projectiles, pendulums, and free fall with sliders, live formulas, and graphs.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 group-hover:gap-2.5 transition-all">
+                Open Physics Lab <ArrowRight className="w-4 h-4" />
+              </span>
+            </div>
+          </Link>
+
+          {/* Computer Science */}
+          <Link
+            href="/ds-visualizer"
+            className="group rounded-2xl border border-gray-200 bg-white overflow-hidden hover:border-orange-600 hover:shadow-md transition-all flex flex-col"
+          >
+            <div className="h-44 bg-[#fff7ed] flex items-center justify-center relative">
+              <svg viewBox="0 0 220 140" className="w-48 h-32">
+                <line x1="110" y1="32" x2="66" y2="74" stroke="#fdba74" strokeWidth="2.5" />
+                <line x1="110" y1="32" x2="154" y2="74" stroke="#fdba74" strokeWidth="2.5" />
+                <line x1="66" y1="74" x2="42" y2="112" stroke="#fdba74" strokeWidth="2" />
+                <line x1="66" y1="74" x2="90" y2="112" stroke="#fdba74" strokeWidth="2" />
+                <circle cx="110" cy="32" r="14" fill="#c2410c" />
+                <text x="110" y="36" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="700">20</text>
+                <circle cx="66" cy="74" r="13" fill="#ffffff" stroke="#c2410c" strokeWidth="2" />
+                <text x="66" y="78" textAnchor="middle" fill="#111827" fontSize="10" fontWeight="600">10</text>
+                <circle cx="154" cy="74" r="13" fill="#ffffff" stroke="#c2410c" strokeWidth="2" />
+                <text x="154" y="78" textAnchor="middle" fill="#111827" fontSize="10" fontWeight="600">30</text>
+                <circle cx="42" cy="112" r="11" fill="#ffffff" stroke="#fb923c" strokeWidth="2" />
+                <text x="42" y="116" textAnchor="middle" fill="#111827" fontSize="9" fontWeight="600">5</text>
+                <circle cx="90" cy="112" r="11" fill="#ffffff" stroke="#fb923c" strokeWidth="2" />
+                <text x="90" y="116" textAnchor="middle" fill="#111827" fontSize="9" fontWeight="600">15</text>
+              </svg>
+              {bestFor('ds-visualizer') !== null && (
+                <span className="absolute top-3 right-3 text-[11px] font-semibold bg-white text-orange-700 border border-orange-200 px-2.5 py-0.5 rounded-full">
+                  Best {bestFor('ds-visualizer')}%
+                </span>
+              )}
+            </div>
+            <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+              <div className="space-y-1.5">
+                <div className="text-xs font-semibold text-orange-700 uppercase tracking-wide">
+                  Computer Science
+                </div>
+                <h2 className="text-xl font-bold text-gray-900">Data Structures</h2>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Visualize Arrays, Stacks, Queues, Linked Lists, and BST traversals step by step.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 group-hover:gap-2.5 transition-all">
+                Open CS Lab <ArrowRight className="w-4 h-4" />
+              </span>
+            </div>
+          </Link>
+        </section>
+
+        {/* Simple Secondary Tools Row */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+          <Link
+            href="/study-hub"
+            className="flex items-center justify-between gap-4 p-5 rounded-xl bg-gray-50 border border-gray-200 hover:border-gray-400 transition-colors"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-11 h-11 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-gray-800 shrink-0">
+                <Layers className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900">Flashcards, Formulas &amp; Timer</h3>
+                <p className="text-sm text-gray-600">12 flip cards, key equations, and a 25-min study timer.</p>
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-gray-500 shrink-0" />
+          </Link>
+
+          <Link
+            href="/dashboard"
+            className="flex items-center justify-between gap-4 p-5 rounded-xl bg-gray-50 border border-gray-200 hover:border-gray-400 transition-colors"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-11 h-11 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-gray-800 shrink-0">
+                <BarChart3 className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900">Your Progress</h3>
+                <p className="text-sm text-gray-600">
+                  {hydrated ? quizAttempts.length : 0} quizzes taken · {hydrated ? unlockedBadgeCodes.length : 1} of 4 badges earned.
+                </p>
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-gray-500 shrink-0" />
+          </Link>
         </section>
       </main>
 
-      <footer className="rule-t bg-[#faf9f5]">
-        <div className="max-w-6xl mx-auto px-5 md:px-8 py-6 flex flex-col sm:flex-row justify-between gap-2 text-xs text-[#71717a]">
-          <span>AI ScienceVerse — Final Year Project</span>
-          <span className="font-mono-tech">Static web edition · Local browser storage</span>
-        </div>
+      <footer className="border-t border-gray-100 py-6 text-center text-xs text-gray-500">
+        AI ScienceVerse — Final Year Project
       </footer>
 
       <AITutorPanel />

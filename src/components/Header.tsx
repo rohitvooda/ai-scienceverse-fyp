@@ -6,11 +6,11 @@ import { usePathname } from 'next/navigation';
 import { useStore } from '@/store/useStore';
 
 const navItems = [
-  { name: 'Overview', path: '/' },
-  { name: 'Cell Lab', path: '/cell-explorer' },
-  { name: 'Physics Lab', path: '/physics-lab' },
-  { name: 'DS Visualizer', path: '/ds-visualizer' },
-  { name: 'Study Hub', path: '/study-hub' },
+  { name: 'Home', path: '/' },
+  { name: 'Biology', path: '/cell-explorer' },
+  { name: 'Physics', path: '/physics-lab' },
+  { name: 'CS Lab', path: '/ds-visualizer' },
+  { name: 'Study', path: '/study-hub' },
   { name: 'Progress', path: '/dashboard' },
 ];
 
@@ -25,30 +25,23 @@ export default function Header() {
   }, [hydrated, hydrate]);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#faf9f5]/95 backdrop-blur border-b border-[#d8d4ca]">
-      <div className="max-w-6xl mx-auto px-5 md:px-8 h-14 flex items-center justify-between gap-6">
-        {/* Masthead */}
-        <Link href="/" className="flex items-baseline gap-2.5 shrink-0">
-          <span className="font-serif-display font-semibold text-lg tracking-tight text-[#18181b]">
-            AI ScienceVerse
-          </span>
-          <span className="hidden sm:inline font-mono-tech text-[11px] uppercase tracking-wider text-[#71717a]">
-            STEM Lab
-          </span>
+    <header className="sticky top-0 z-40 w-full bg-white border-b border-gray-200">
+      <div className="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-4">
+        <Link href="/" className="font-bold text-lg tracking-tight text-gray-900 shrink-0">
+          AI ScienceVerse
         </Link>
 
-        {/* Primary Nav */}
-        <nav className="hidden md:flex items-center gap-5">
+        <nav className="hidden md:flex items-center gap-1">
           {navItems.map((item) => {
             const isActive = pathname === item.path;
             return (
               <Link
                 key={item.path}
                 href={item.path}
-                className={`text-[13px] py-4 border-b-2 transition-colors whitespace-nowrap ${
+                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'border-[#1b365d] text-[#18181b] font-semibold'
-                    : 'border-transparent text-[#52525b] hover:text-[#18181b]'
+                    ? 'bg-gray-900 text-white'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                 }`}
               >
                 {item.name}
@@ -57,28 +50,25 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Progress readout */}
         <Link
           href="/dashboard"
-          className="font-mono-tech text-[11px] text-[#4a4a50] hover:text-[#1b365d] border border-[#d8d4ca] bg-white px-2.5 py-1 rounded-sm shrink-0 transition-colors"
+          className="text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-full shrink-0 transition-colors"
         >
-          LVL {hydrated ? level : 1} · {hydrated ? xp : 100} XP
+          Lvl {hydrated ? level : 1} · {hydrated ? xp : 100} XP
         </Link>
       </div>
 
       {/* Mobile Nav */}
-      <div className="md:hidden border-t border-[#e7e4dc] bg-[#faf9f5] overflow-x-auto">
-        <nav className="flex items-center gap-4 px-5 py-2 min-w-max">
+      <div className="md:hidden border-t border-gray-100 bg-white overflow-x-auto">
+        <nav className="flex items-center gap-1 px-4 py-2 min-w-max">
           {navItems.map((item) => {
             const isActive = pathname === item.path;
             return (
               <Link
                 key={item.path}
                 href={item.path}
-                className={`text-xs whitespace-nowrap transition-colors ${
-                  isActive
-                    ? 'text-[#1b365d] font-semibold underline underline-offset-4'
-                    : 'text-[#52525b]'
+                className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap ${
+                  isActive ? 'bg-gray-900 text-white' : 'text-gray-600'
                 }`}
               >
                 {item.name}

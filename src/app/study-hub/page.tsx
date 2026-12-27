@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import Header from '@/components/Header';
@@ -78,19 +78,19 @@ export default function StudyHubPage() {
   const secs = String(secondsLeft % 60).padStart(2, '0');
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f6f4ef] pb-16">
+    <div className="min-h-screen flex flex-col bg-[#ffffff] pb-16">
       <Header />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-5 md:px-8 py-10 space-y-12">
         {/* Heading */}
         <div className="pb-6 rule-b space-y-1.5">
-          <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#71717a]">
+          <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#6b7280]">
             Companion Reference
           </div>
-          <h1 className="font-serif-display text-3xl sm:text-4xl text-[#18181b]">
+          <h1 className="font-serif-display text-3xl sm:text-4xl text-[#111827]">
             Study Hub, Flashcards &amp; Formulas
           </h1>
-          <p className="text-sm text-[#4a4a50]">
+          <p className="text-sm text-[#4b5563]">
             Active recall deck, quick formula sheet, and a minimalist session timer for focused revision.
           </p>
         </div>
@@ -105,10 +105,10 @@ export default function StudyHubPage() {
                   <button
                     key={s}
                     onClick={() => setFilter(s)}
-                    className={`px-3 py-1.5 text-xs rounded-sm border cursor-pointer transition-colors ${
+                    className={`px-3 py-1.5 text-xs rounded-lg border cursor-pointer transition-colors ${
                       filter === s
-                        ? 'bg-[#1b365d] text-white border-[#1b365d]'
-                        : 'bg-white text-[#4a4a50] border-[#d8d4ca] hover:border-[#18181b]'
+                        ? 'bg-[#111827] text-white border-[#111827]'
+                        : 'bg-white text-[#4b5563] border-[#e5e7eb] hover:border-[#111827]'
                     }`}
                   >
                     {s}
@@ -117,7 +117,7 @@ export default function StudyHubPage() {
               </div>
               <button
                 onClick={handleShuffle}
-                className="px-3 py-1.5 text-xs font-mono-tech bg-white border border-[#c7c2b6] hover:border-[#18181b] rounded-sm flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 text-xs font-mono-tech bg-white border border-[#d1d5db] hover:border-[#111827] rounded-lg flex items-center gap-1.5 cursor-pointer"
               >
                 <Shuffle className="w-3 h-3" /> Shuffle
               </button>
@@ -126,9 +126,9 @@ export default function StudyHubPage() {
             {activeCard && (
               <div
                 onClick={() => setFlipped((f) => !f)}
-                className="sheet min-h-[260px] p-8 sm:p-10 flex flex-col justify-between cursor-pointer hover:border-[#1b365d] transition-colors select-none"
+                className="sheet min-h-[260px] p-8 sm:p-10 flex flex-col justify-between cursor-pointer hover:border-[#111827] transition-colors select-none"
               >
-                <div className="flex items-center justify-between font-mono-tech text-[11px] text-[#71717a]">
+                <div className="flex items-center justify-between font-mono-tech text-[11px] text-[#6b7280]">
                   <span className="uppercase">{activeCard.subject}</span>
                   <span>
                     {flipped ? 'ANSWER' : 'QUESTION'} · {cardIdx + 1} / {deck.length}
@@ -139,23 +139,23 @@ export default function StudyHubPage() {
                   <p
                     className={`leading-snug ${
                       flipped
-                        ? 'text-base sm:text-lg text-[#27272a]'
-                        : 'font-serif-display text-2xl sm:text-[28px] text-[#18181b]'
+                        ? 'text-base sm:text-lg text-[#1f2937]'
+                        : 'font-serif-display text-2xl sm:text-[28px] text-[#111827]'
                     }`}
                   >
                     {flipped ? activeCard.back : activeCard.front}
                   </p>
                   {!flipped && showHint && (
-                    <p className="mt-4 font-mono-tech text-xs text-[#234e70]">
+                    <p className="mt-4 font-mono-tech text-xs text-[#2563eb]">
                       Hint: {activeCard.hint}
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between rule-t border-[#e7e4dc] pt-3 text-xs text-[#71717a]">
+                <div className="flex items-center justify-between rule-t border-[#e5e7eb] pt-3 text-xs text-[#6b7280]">
                   <span>Click card to flip</span>
                   {mastered.includes(activeCard.id) && (
-                    <span className="font-mono-tech text-[#265947] font-medium flex items-center gap-1">
+                    <span className="font-mono-tech text-[#15803d] font-medium flex items-center gap-1">
                       <Check className="w-3.5 h-3.5" /> Mastered
                     </span>
                   )}
@@ -171,7 +171,7 @@ export default function StudyHubPage() {
                     setFlipped(false);
                     setShowHint(false);
                   }}
-                  className="px-4 py-2 text-xs font-medium bg-white border border-[#c7c2b6] hover:bg-[#faf9f5] rounded-sm cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium bg-white border border-[#d1d5db] hover:bg-[#f9fafb] rounded-lg cursor-pointer"
                 >
                   ← Previous
                 </button>
@@ -181,7 +181,7 @@ export default function StudyHubPage() {
                     setFlipped(false);
                     setShowHint(false);
                   }}
-                  className="px-4 py-2 text-xs font-medium bg-[#1b365d] hover:bg-[#132744] text-white rounded-sm cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium bg-[#111827] hover:bg-[#1f2937] text-white rounded-lg cursor-pointer"
                 >
                   Next Card →
                 </button>
@@ -191,17 +191,17 @@ export default function StudyHubPage() {
                 {!flipped && (
                   <button
                     onClick={() => setShowHint((h) => !h)}
-                    className="px-3 py-2 text-xs font-mono-tech bg-white border border-[#d8d4ca] hover:border-[#18181b] rounded-sm cursor-pointer"
+                    className="px-3 py-2 text-xs font-mono-tech bg-white border border-[#e5e7eb] hover:border-[#111827] rounded-lg cursor-pointer"
                   >
                     {showHint ? 'Hide Hint' : 'Show Hint'}
                   </button>
                 )}
                 <button
                   onClick={toggleMastered}
-                  className={`px-3 py-2 text-xs font-medium rounded-sm border cursor-pointer ${
+                  className={`px-3 py-2 text-xs font-medium rounded-lg border cursor-pointer ${
                     activeCard && mastered.includes(activeCard.id)
-                      ? 'bg-[#265947] text-white border-[#265947]'
-                      : 'bg-white text-[#265947] border-[#265947] hover:bg-[#edf3ef]'
+                      ? 'bg-[#15803d] text-white border-[#15803d]'
+                      : 'bg-white text-[#15803d] border-[#15803d] hover:bg-[#f0fdf4]'
                   }`}
                 >
                   {activeCard && mastered.includes(activeCard.id) ? 'Mastered' : 'Mark Mastered'}
@@ -212,18 +212,18 @@ export default function StudyHubPage() {
 
           {/* Pomodoro Focus Timer */}
           <div className="lg:col-span-4 sheet p-6 space-y-5">
-            <div className="flex items-baseline justify-between rule-b border-[#e7e4dc] pb-3">
-              <h2 className="font-serif-display text-xl text-[#18181b]">Focus Timer</h2>
-              <span className="font-mono-tech text-[10px] uppercase text-[#71717a]">
+            <div className="flex items-baseline justify-between rule-b border-[#e5e7eb] pb-3">
+              <h2 className="font-serif-display text-xl text-[#111827]">Focus Timer</h2>
+              <span className="font-mono-tech text-[10px] uppercase text-[#6b7280]">
                 Pomodoro
               </span>
             </div>
 
-            <div className="flex border border-[#c7c2b6] rounded-sm overflow-hidden text-xs">
+            <div className="flex border border-[#d1d5db] rounded-lg overflow-hidden text-xs">
               <button
                 onClick={() => switchTimerMode('focus')}
                 className={`flex-1 py-2 cursor-pointer ${
-                  timerMode === 'focus' ? 'bg-[#18181b] text-white font-medium' : 'bg-white text-[#4a4a50]'
+                  timerMode === 'focus' ? 'bg-[#111827] text-white font-medium' : 'bg-white text-[#4b5563]'
                 }`}
               >
                 25 min Study
@@ -231,18 +231,18 @@ export default function StudyHubPage() {
               <button
                 onClick={() => switchTimerMode('break')}
                 className={`flex-1 py-2 cursor-pointer ${
-                  timerMode === 'break' ? 'bg-[#18181b] text-white font-medium' : 'bg-white text-[#4a4a50]'
+                  timerMode === 'break' ? 'bg-[#111827] text-white font-medium' : 'bg-white text-[#4b5563]'
                 }`}
               >
                 5 min Break
               </button>
             </div>
 
-            <div className="text-center py-6 bg-[#faf9f5] border border-[#e7e4dc] rounded-sm">
-              <div className="font-mono-tech text-5xl font-semibold tracking-tight text-[#18181b]">
+            <div className="text-center py-6 bg-[#f9fafb] border border-[#e5e7eb] rounded-lg">
+              <div className="font-mono-tech text-5xl font-semibold tracking-tight text-[#111827]">
                 {mins}:{secs}
               </div>
-              <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#71717a] mt-2">
+              <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#6b7280] mt-2">
                 {secondsLeft === 0 ? 'Session Complete' : timerMode === 'focus' ? 'Deep Focus' : 'Short Break'}
               </div>
             </div>
@@ -250,23 +250,23 @@ export default function StudyHubPage() {
             <div className="flex gap-2">
               <button
                 onClick={() => setRunning((r) => !r)}
-                className="flex-1 py-2.5 text-xs font-medium bg-[#1b365d] hover:bg-[#132744] text-white rounded-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 py-2.5 text-xs font-medium bg-[#111827] hover:bg-[#1f2937] text-white rounded-lg flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {running ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 {running ? 'Pause' : 'Start Timer'}
               </button>
               <button
                 onClick={() => switchTimerMode(timerMode)}
-                className="px-3.5 py-2.5 text-xs bg-white border border-[#c7c2b6] hover:bg-[#f6f4ef] rounded-sm cursor-pointer"
+                className="px-3.5 py-2.5 text-xs bg-white border border-[#d1d5db] hover:bg-[#ffffff] rounded-lg cursor-pointer"
                 title="Reset timer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="rule-t border-[#e7e4dc] pt-3 flex justify-between text-xs text-[#4a4a50]">
+            <div className="rule-t border-[#e5e7eb] pt-3 flex justify-between text-xs text-[#4b5563]">
               <span>Deck progress</span>
-              <span className="font-mono-tech font-medium text-[#18181b]">
+              <span className="font-mono-tech font-medium text-[#111827]">
                 {mastered.length} / {FLASHCARDS.length} mastered
               </span>
             </div>
@@ -275,11 +275,11 @@ export default function StudyHubPage() {
 
         {/* Formula & Equation Reference Sheet */}
         <section className="sheet p-6 sm:p-8 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 rule-b border-[#e7e4dc] pb-3">
-            <h2 className="font-serif-display text-2xl text-[#18181b]">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 rule-b border-[#e5e7eb] pb-3">
+            <h2 className="font-serif-display text-2xl text-[#111827]">
               STEM Equation &amp; Reference Sheet
             </h2>
-            <span className="font-mono-tech text-[11px] text-[#71717a]">
+            <span className="font-mono-tech text-[11px] text-[#6b7280]">
               Quick Exam Revision
             </span>
           </div>
@@ -287,28 +287,28 @@ export default function StudyHubPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="font-mono-tech text-[11px] uppercase tracking-wider text-[#71717a] rule-b border-[#d8d4ca]">
+                <tr className="font-mono-tech text-[11px] uppercase tracking-wider text-[#6b7280] rule-b border-[#e5e7eb]">
                   <th className="py-2.5 pr-4 font-medium">Subject</th>
                   <th className="py-2.5 pr-4 font-medium">Concept</th>
                   <th className="py-2.5 pr-4 font-medium">Expression</th>
                   <th className="py-2.5 font-medium">Notes</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e4dc] text-[#27272a]">
+              <tbody className="divide-y divide-[#e5e7eb] text-[#1f2937]">
                 {FORMULA_SHEET.map((f) => (
-                  <tr key={f.name} className="hover:bg-[#faf9f5]">
-                    <td className="py-3 pr-4 font-mono-tech text-[11px] text-[#71717a] whitespace-nowrap">
+                  <tr key={f.name} className="hover:bg-[#f9fafb]">
+                    <td className="py-3 pr-4 font-mono-tech text-[11px] text-[#6b7280] whitespace-nowrap">
                       {f.subject}
                     </td>
-                    <td className="py-3 pr-4 font-medium text-[#18181b] whitespace-nowrap">
+                    <td className="py-3 pr-4 font-medium text-[#111827] whitespace-nowrap">
                       {f.name}
                     </td>
                     <td className="py-3 pr-4 whitespace-nowrap">
-                      <code className="font-mono-tech text-xs bg-[#f6f4ef] border border-[#e7e4dc] px-2 py-0.5 rounded-sm text-[#1b365d]">
+                      <code className="font-mono-tech text-xs bg-[#ffffff] border border-[#e5e7eb] px-2 py-0.5 rounded-lg text-[#111827]">
                         {f.expression}
                       </code>
                     </td>
-                    <td className="py-3 text-[#4a4a50]">{f.notes}</td>
+                    <td className="py-3 text-[#4b5563]">{f.notes}</td>
                   </tr>
                 ))}
               </tbody>

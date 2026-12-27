@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
@@ -45,7 +45,7 @@ export default function Cell3DCanvas({
   const isPlant = cellType === 'plant';
 
   return (
-    <div className="w-full h-full relative bg-[#faf9f5] min-h-[430px]">
+    <div className="w-full h-full relative bg-[#f9fafb] min-h-[430px]">
       <Canvas camera={{ position: [0, 0, 5.7], fov: 52 }}>
         <ambientLight intensity={0.8} />
         <directionalLight position={[6, 8, 6]} intensity={0.85} />
@@ -62,7 +62,7 @@ export default function Cell3DCanvas({
                 >
                   <boxGeometry args={[4.8, 3.8, 3.8]} />
                   <meshStandardMaterial
-                    color={selectedKey === 'cell-wall' ? '#265947' : '#52796f'}
+                    color={selectedKey === 'cell-wall' ? '#15803d' : '#52796f'}
                     transparent
                     opacity={selectedKey === 'cell-wall' ? 0.16 : 0.08}
                     roughness={0.65}
@@ -71,7 +71,7 @@ export default function Cell3DCanvas({
                 <mesh onClick={() => onSelectOrganelle('cell-wall')}>
                   <boxGeometry args={[4.82, 3.82, 3.82]} />
                   <meshBasicMaterial
-                    color={selectedKey === 'cell-wall' ? '#265947' : '#6b705c'}
+                    color={selectedKey === 'cell-wall' ? '#15803d' : '#6b705c'}
                     wireframe
                     transparent
                     opacity={selectedKey === 'cell-wall' ? 0.45 : 0.25}
@@ -125,8 +125,8 @@ export default function Cell3DCanvas({
             >
               <sphereGeometry args={[isPlant ? 0.68 : 0.78, 32, 32]} />
               <meshStandardMaterial
-                color="#1b365d"
-                emissive={selectedKey === 'nucleus' ? '#1b365d' : '#000000'}
+                color="#111827"
+                emissive={selectedKey === 'nucleus' ? '#111827' : '#000000'}
                 emissiveIntensity={selectedKey === 'nucleus' ? 0.25 : 0}
                 roughness={0.4}
               />
@@ -185,7 +185,7 @@ export default function Cell3DCanvas({
               rotation={[0.5, 0.5, 0.8]}
             >
               <capsuleGeometry args={[0.2, 0.45, 10, 16]} />
-              <meshStandardMaterial color="#9c4221" roughness={0.45} />
+              <meshStandardMaterial color="#dc2626" roughness={0.45} />
             </mesh>
 
             {!isPlant && (
@@ -199,7 +199,7 @@ export default function Cell3DCanvas({
                 rotation={[-0.4, 0.9, 0.2]}
               >
                 <capsuleGeometry args={[0.18, 0.4, 10, 16]} />
-                <meshStandardMaterial color="#9c4221" roughness={0.45} />
+                <meshStandardMaterial color="#dc2626" roughness={0.45} />
               </mesh>
             )}
 
@@ -257,7 +257,7 @@ export default function Cell3DCanvas({
                     scale={selectedKey === 'ribosomes' ? 1.65 : 1.0}
                   >
                     <sphereGeometry args={[0.055, 10, 10]} />
-                    <meshStandardMaterial color="#234e70" roughness={0.35} />
+                    <meshStandardMaterial color="#2563eb" roughness={0.35} />
                   </mesh>
                 );
               })}
@@ -268,9 +268,9 @@ export default function Cell3DCanvas({
         <OrbitControls enableZoom enablePan enableRotate minDistance={2.5} maxDistance={9} />
       </Canvas>
 
-      <div className="absolute top-3.5 left-3.5 bg-white/95 border border-[#d8d4ca] px-3 py-1 rounded-sm font-mono-tech text-[11px] flex items-center gap-2 pointer-events-none text-[#18181b]">
-        <span className="text-[#71717a] uppercase">{cellType} cell</span>
-        <span className="text-[#c7c2b6]">/</span>
+      <div className="absolute top-3.5 left-3.5 bg-white/95 border border-[#e5e7eb] px-3 py-1 rounded-lg font-mono-tech text-[11px] flex items-center gap-2 pointer-events-none text-[#111827]">
+        <span className="text-[#6b7280] uppercase">{cellType} cell</span>
+        <span className="text-[#d1d5db]">/</span>
         <span className="font-semibold uppercase">{selectedKey.replace('-', ' ')}</span>
       </div>
     </div>
@@ -288,15 +288,15 @@ function InteractiveCellFallback({
 }) {
   const isPlant = cellType === 'plant';
   return (
-    <div className="w-full h-full bg-[#faf9f5] flex flex-col items-center justify-center p-6 min-h-[430px]">
-      <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#71717a] mb-5">
+    <div className="w-full h-full bg-[#f9fafb] flex flex-col items-center justify-center p-6 min-h-[430px]">
+      <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#6b7280] mb-5">
         {isPlant ? 'Plant Cell' : 'Animal Cell'} — 2D Schematic
       </div>
 
       <div
         onClick={() => onSelect(isPlant ? 'cell-wall' : 'membrane')}
         className={`w-[290px] h-[250px] relative flex items-center justify-center cursor-pointer border-2 transition-colors ${
-          isPlant ? 'rounded-md border-[#265947] bg-[#edf3ef]' : 'rounded-full border-[#7f8c8d] bg-white'
+          isPlant ? 'rounded-md border-[#15803d] bg-[#f0fdf4]' : 'rounded-full border-[#7f8c8d] bg-white'
         }`}
       >
         <div
@@ -305,7 +305,7 @@ function InteractiveCellFallback({
             onSelect('nucleus');
           }}
           className={`w-20 h-20 rounded-full flex items-center justify-center text-white text-[11px] font-medium cursor-pointer ${
-            selectedKey === 'nucleus' ? 'bg-[#132744] ring-2 ring-[#1b365d]' : 'bg-[#1b365d]'
+            selectedKey === 'nucleus' ? 'bg-[#1f2937] ring-2 ring-[#111827]' : 'bg-[#111827]'
           }`}
         >
           Nucleus
@@ -316,7 +316,7 @@ function InteractiveCellFallback({
             e.stopPropagation();
             onSelect('mitochondria');
           }}
-          className="absolute top-6 right-7 px-2 py-0.5 text-[10px] font-mono-tech bg-white border border-[#9c4221] text-[#9c4221] rounded-sm"
+          className="absolute top-6 right-7 px-2 py-0.5 text-[10px] font-mono-tech bg-white border border-[#dc2626] text-[#dc2626] rounded-lg"
         >
           Mitochondria
         </button>
@@ -328,7 +328,7 @@ function InteractiveCellFallback({
                 e.stopPropagation();
                 onSelect('chloroplast');
               }}
-              className="absolute bottom-6 left-6 px-2 py-0.5 text-[10px] font-mono-tech bg-white border border-[#2d6a4f] text-[#2d6a4f] rounded-sm"
+              className="absolute bottom-6 left-6 px-2 py-0.5 text-[10px] font-mono-tech bg-white border border-[#2d6a4f] text-[#2d6a4f] rounded-lg"
             >
               Chloroplast
             </button>
@@ -337,7 +337,7 @@ function InteractiveCellFallback({
                 e.stopPropagation();
                 onSelect('vacuole');
               }}
-              className="absolute bottom-6 right-6 px-2 py-0.5 text-[10px] font-mono-tech bg-white border border-[#4a7c8c] text-[#4a7c8c] rounded-sm"
+              className="absolute bottom-6 right-6 px-2 py-0.5 text-[10px] font-mono-tech bg-white border border-[#4a7c8c] text-[#4a7c8c] rounded-lg"
             >
               Vacuole
             </button>

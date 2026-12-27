@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useStore, type QuizSubmissionResult } from '@/store/useStore';
@@ -221,19 +221,19 @@ export default function PhysicsLabPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f6f4ef] pb-16">
+    <div className="min-h-screen flex flex-col bg-[#ffffff] pb-16">
       <Header />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-5 md:px-8 py-10 space-y-8">
         <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4 pb-6 rule-b">
           <div className="space-y-1.5">
-            <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#234e70] font-semibold">
+            <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#2563eb] font-semibold">
               Lab 02 · Classical Mechanics
             </div>
-            <h1 className="font-serif-display text-3xl sm:text-4xl text-[#18181b]">
+            <h1 className="font-serif-display text-3xl sm:text-4xl text-[#111827]">
               Physics Lab Simulator
             </h1>
-            <p className="text-sm text-[#4a4a50]">
+            <p className="text-sm text-[#4b5563]">
               Adjust initial conditions, inspect live equations, and record runs for side-by-side comparison.
             </p>
           </div>
@@ -243,14 +243,14 @@ export default function PhysicsLabPage() {
               setQuizResult(null);
               setQuizMode(true);
             }}
-            className="px-4 py-2 text-xs font-medium bg-[#1b365d] hover:bg-[#132744] text-white rounded-sm cursor-pointer shrink-0"
+            className="px-4 py-2 text-xs font-medium bg-[#111827] hover:bg-[#1f2937] text-white rounded-lg cursor-pointer shrink-0"
           >
             Take Quiz
           </button>
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-6 rule-b border-[#d8d4ca] overflow-x-auto">
+        <div className="flex gap-6 rule-b border-[#e5e7eb] overflow-x-auto">
           {([
             { id: 'projectile', label: 'Projectile Motion' },
             { id: 'pendulum', label: 'Simple Pendulum' },
@@ -261,8 +261,8 @@ export default function PhysicsLabPage() {
               onClick={() => setExperiment(tab.id)}
               className={`pb-3 text-sm border-b-2 whitespace-nowrap cursor-pointer transition-colors ${
                 experiment === tab.id
-                  ? 'border-[#234e70] text-[#18181b] font-semibold'
-                  : 'border-transparent text-[#71717a] hover:text-[#18181b]'
+                  ? 'border-[#2563eb] text-[#111827] font-semibold'
+                  : 'border-transparent text-[#6b7280] hover:text-[#111827]'
               }`}
             >
               {tab.label}
@@ -276,9 +276,9 @@ export default function PhysicsLabPage() {
             <div className="sheet overflow-hidden relative h-[340px] bg-white">
               <svg viewBox="0 0 640 340" className="w-full h-full">
                 {[80, 140, 200, 260].map((y) => (
-                  <line key={y} x1="24" y1={y} x2="616" y2={y} stroke="#ece8df" strokeDasharray="3 4" />
+                  <line key={y} x1="24" y1={y} x2="616" y2={y} stroke="#e5e7eb" strokeDasharray="3 4" />
                 ))}
-                <line x1="24" y1="300" x2="616" y2="300" stroke="#71717a" strokeWidth="1.5" />
+                <line x1="24" y1="300" x2="616" y2="300" stroke="#6b7280" strokeWidth="1.5" />
 
                 {experiment === 'projectile' && (
                   <>
@@ -288,37 +288,37 @@ export default function PhysicsLabPage() {
                         300 - projPeak * 13
                       )} ${Math.min(620, 56 + projRange * 6.5)} 300`}
                       fill="none"
-                      stroke="#234e70"
+                      stroke="#2563eb"
                       strokeOpacity="0.4"
                       strokeWidth="1.5"
                       strokeDasharray="4 4"
                     />
-                    <circle cx="56" cy="300" r="6" fill="#18181b" />
+                    <circle cx="56" cy="300" r="6" fill="#111827" />
                     <line
                       x1="56"
                       y1="300"
                       x2={56 + 24 * Math.cos((angle * Math.PI) / 180)}
                       y2={300 - 24 * Math.sin((angle * Math.PI) / 180)}
-                      stroke="#234e70"
+                      stroke="#2563eb"
                       strokeWidth="3.5"
                     />
-                    <circle cx={ballPos.x} cy={ballPos.y} r={Math.min(13, 6 + mass * 0.35)} fill="#1b365d" />
+                    <circle cx={ballPos.x} cy={ballPos.y} r={Math.min(13, 6 + mass * 0.35)} fill="#111827" />
                   </>
                 )}
 
                 {experiment === 'pendulum' && (
                   <>
-                    <line x1="260" y1="55" x2="380" y2="55" stroke="#18181b" strokeWidth="3" />
-                    <line x1="320" y1="55" x2={ballPos.x} y2={ballPos.y} stroke="#52525b" strokeWidth="1.5" />
-                    <circle cx={ballPos.x} cy={ballPos.y} r={Math.min(18, 10 + mass * 0.45)} fill="#5c3d2e" />
+                    <line x1="260" y1="55" x2="380" y2="55" stroke="#111827" strokeWidth="3" />
+                    <line x1="320" y1="55" x2={ballPos.x} y2={ballPos.y} stroke="#4b5563" strokeWidth="1.5" />
+                    <circle cx={ballPos.x} cy={ballPos.y} r={Math.min(18, 10 + mass * 0.45)} fill="#c2410c" />
                   </>
                 )}
 
                 {experiment === 'freefall' && (
                   <>
-                    <line x1="270" y1="55" x2="370" y2="55" stroke="#18181b" strokeWidth="3" />
-                    <line x1="320" y1="55" x2="320" y2="300" stroke="#d8d4ca" strokeDasharray="3 4" />
-                    <circle cx={ballPos.x} cy={ballPos.y} r={Math.min(16, 8 + mass * 0.4)} fill="#9c4221" />
+                    <line x1="270" y1="55" x2="370" y2="55" stroke="#111827" strokeWidth="3" />
+                    <line x1="320" y1="55" x2="320" y2="300" stroke="#e5e7eb" strokeDasharray="3 4" />
+                    <circle cx={ballPos.x} cy={ballPos.y} r={Math.min(16, 8 + mass * 0.4)} fill="#dc2626" />
                   </>
                 )}
               </svg>
@@ -326,28 +326,28 @@ export default function PhysicsLabPage() {
               <div className="absolute bottom-3 left-3 flex items-center gap-2">
                 <button
                   onClick={() => setIsSimulating(!isSimulating)}
-                  className="px-3.5 py-1.5 bg-[#1b365d] hover:bg-[#132744] text-white text-xs font-medium rounded-sm flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-1.5 bg-[#111827] hover:bg-[#1f2937] text-white text-xs font-medium rounded-lg flex items-center gap-1.5 cursor-pointer"
                 >
                   {isSimulating ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                   {isSimulating ? 'Pause' : 'Run'}
                 </button>
                 <button
                   onClick={resetSimulation}
-                  className="p-1.5 bg-white border border-[#c7c2b6] hover:bg-[#f6f4ef] text-[#18181b] rounded-sm cursor-pointer"
+                  className="p-1.5 bg-white border border-[#d1d5db] hover:bg-[#ffffff] text-[#111827] rounded-lg cursor-pointer"
                   title="Reset"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={saveSnapshot}
-                  className="px-3 py-1.5 bg-white border border-[#c7c2b6] hover:bg-[#f6f4ef] text-[#18181b] text-xs font-medium rounded-sm flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 bg-white border border-[#d1d5db] hover:bg-[#ffffff] text-[#111827] text-xs font-medium rounded-lg flex items-center gap-1.5 cursor-pointer"
                 >
                   <BookmarkPlus className="w-3.5 h-3.5" />
                   Record Run
                 </button>
               </div>
 
-              <div className="absolute top-3 right-3 bg-[#faf9f5] border border-[#d8d4ca] px-3 py-1.5 rounded-sm font-mono-tech text-[11px] text-[#27272a]">
+              <div className="absolute top-3 right-3 bg-[#f9fafb] border border-[#e5e7eb] px-3 py-1.5 rounded-lg font-mono-tech text-[11px] text-[#1f2937]">
                 t = {simTime.toFixed(2)} s · g = {gravity.toFixed(1)} m/s²
               </div>
             </div>
@@ -357,48 +357,48 @@ export default function PhysicsLabPage() {
               {experiment === 'projectile' && (
                 <>
                   <div>
-                    <div className="text-[10px] uppercase text-[#71717a]">Range R = v₀²sin(2θ)/g</div>
-                    <div className="text-sm font-semibold text-[#18181b] mt-0.5">{projRange.toFixed(2)} m</div>
+                    <div className="text-[10px] uppercase text-[#6b7280]">Range R = v₀²sin(2θ)/g</div>
+                    <div className="text-sm font-semibold text-[#111827] mt-0.5">{projRange.toFixed(2)} m</div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase text-[#71717a]">Peak H = v₀²sin²(θ)/(2g)</div>
-                    <div className="text-sm font-semibold text-[#18181b] mt-0.5">{projPeak.toFixed(2)} m</div>
+                    <div className="text-[10px] uppercase text-[#6b7280]">Peak H = v₀²sin²(θ)/(2g)</div>
+                    <div className="text-sm font-semibold text-[#111827] mt-0.5">{projPeak.toFixed(2)} m</div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase text-[#71717a]">Flight T = 2v₀sin(θ)/g</div>
-                    <div className="text-sm font-semibold text-[#18181b] mt-0.5">{projTime.toFixed(2)} s</div>
+                    <div className="text-[10px] uppercase text-[#6b7280]">Flight T = 2v₀sin(θ)/g</div>
+                    <div className="text-sm font-semibold text-[#111827] mt-0.5">{projTime.toFixed(2)} s</div>
                   </div>
                 </>
               )}
               {experiment === 'pendulum' && (
                 <>
                   <div>
-                    <div className="text-[10px] uppercase text-[#71717a]">Length L</div>
-                    <div className="text-sm font-semibold text-[#18181b] mt-0.5">{pendLength.toFixed(2)} m</div>
+                    <div className="text-[10px] uppercase text-[#6b7280]">Length L</div>
+                    <div className="text-sm font-semibold text-[#111827] mt-0.5">{pendLength.toFixed(2)} m</div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase text-[#71717a]">Period T = 2π√(L/g)</div>
-                    <div className="text-sm font-semibold text-[#18181b] mt-0.5">{pendPeriod.toFixed(2)} s</div>
+                    <div className="text-[10px] uppercase text-[#6b7280]">Period T = 2π√(L/g)</div>
+                    <div className="text-sm font-semibold text-[#111827] mt-0.5">{pendPeriod.toFixed(2)} s</div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase text-[#71717a]">Frequency f = 1/T</div>
-                    <div className="text-sm font-semibold text-[#18181b] mt-0.5">{(1 / pendPeriod).toFixed(2)} Hz</div>
+                    <div className="text-[10px] uppercase text-[#6b7280]">Frequency f = 1/T</div>
+                    <div className="text-sm font-semibold text-[#111827] mt-0.5">{(1 / pendPeriod).toFixed(2)} Hz</div>
                   </div>
                 </>
               )}
               {experiment === 'freefall' && (
                 <>
                   <div>
-                    <div className="text-[10px] uppercase text-[#71717a]">Drop Height h₀</div>
-                    <div className="text-sm font-semibold text-[#18181b] mt-0.5">100.0 m</div>
+                    <div className="text-[10px] uppercase text-[#6b7280]">Drop Height h₀</div>
+                    <div className="text-sm font-semibold text-[#111827] mt-0.5">100.0 m</div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase text-[#71717a]">Time t = √(2h₀/g)</div>
-                    <div className="text-sm font-semibold text-[#18181b] mt-0.5">{fallTime.toFixed(2)} s</div>
+                    <div className="text-[10px] uppercase text-[#6b7280]">Time t = √(2h₀/g)</div>
+                    <div className="text-sm font-semibold text-[#111827] mt-0.5">{fallTime.toFixed(2)} s</div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase text-[#71717a]">Impact v = √(2gh₀)</div>
-                    <div className="text-sm font-semibold text-[#18181b] mt-0.5">{fallSpeed.toFixed(2)} m/s</div>
+                    <div className="text-[10px] uppercase text-[#6b7280]">Impact v = √(2gh₀)</div>
+                    <div className="text-sm font-semibold text-[#111827] mt-0.5">{fallSpeed.toFixed(2)} m/s</div>
                   </div>
                 </>
               )}
@@ -407,7 +407,7 @@ export default function PhysicsLabPage() {
             {/* Sliders */}
             <div className="sheet p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-serif-display text-lg text-[#18181b]">Parameters</h2>
+                <h2 className="font-serif-display text-lg text-[#111827]">Parameters</h2>
                 <div className="flex gap-1.5">
                   {[
                     { label: 'Earth (9.8)', g: 9.8 },
@@ -417,10 +417,10 @@ export default function PhysicsLabPage() {
                     <button
                       key={p.label}
                       onClick={() => setGravity(p.g)}
-                      className={`px-2.5 py-1 font-mono-tech text-[10px] rounded-sm border cursor-pointer ${
+                      className={`px-2.5 py-1 font-mono-tech text-[10px] rounded-lg border cursor-pointer ${
                         Math.abs(gravity - p.g) < 0.2
-                          ? 'bg-[#1b365d] text-white border-[#1b365d]'
-                          : 'bg-[#faf9f5] text-[#4a4a50] border-[#d8d4ca] hover:border-[#18181b]'
+                          ? 'bg-[#111827] text-white border-[#111827]'
+                          : 'bg-[#f9fafb] text-[#4b5563] border-[#e5e7eb] hover:border-[#111827]'
                       }`}
                     >
                       {p.label}
@@ -431,33 +431,33 @@ export default function PhysicsLabPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <label className="space-y-2 block">
-                  <span className="flex justify-between text-xs text-[#4a4a50]">
+                  <span className="flex justify-between text-xs text-[#4b5563]">
                     <span>{experiment === 'pendulum' ? 'Length Scale' : 'Initial Velocity (m/s)'}</span>
-                    <span className="font-mono-tech text-[#18181b]">{velocity}</span>
+                    <span className="font-mono-tech text-[#111827]">{velocity}</span>
                   </span>
                   <input type="range" min="5" max="40" value={velocity} onChange={(e) => setVelocity(parseFloat(e.target.value))} className="w-full lab-slider" />
                 </label>
 
                 <label className="space-y-2 block">
-                  <span className="flex justify-between text-xs text-[#4a4a50]">
+                  <span className="flex justify-between text-xs text-[#4b5563]">
                     <span>Mass (kg)</span>
-                    <span className="font-mono-tech text-[#18181b]">{mass}</span>
+                    <span className="font-mono-tech text-[#111827]">{mass}</span>
                   </span>
                   <input type="range" min="1" max="20" value={mass} onChange={(e) => setMass(parseFloat(e.target.value))} className="w-full lab-slider" />
                 </label>
 
                 <label className="space-y-2 block">
-                  <span className="flex justify-between text-xs text-[#4a4a50]">
+                  <span className="flex justify-between text-xs text-[#4b5563]">
                     <span>{experiment === 'pendulum' ? 'Release Angle (°)' : 'Launch Angle (°)'}</span>
-                    <span className="font-mono-tech text-[#18181b]">{angle}°</span>
+                    <span className="font-mono-tech text-[#111827]">{angle}°</span>
                   </span>
                   <input type="range" min="10" max="85" value={angle} onChange={(e) => setAngle(parseFloat(e.target.value))} className="w-full lab-slider" />
                 </label>
 
                 <label className="space-y-2 block">
-                  <span className="flex justify-between text-xs text-[#4a4a50]">
+                  <span className="flex justify-between text-xs text-[#4b5563]">
                     <span>Gravity (m/s²)</span>
-                    <span className="font-mono-tech text-[#18181b]">{gravity.toFixed(1)}</span>
+                    <span className="font-mono-tech text-[#111827]">{gravity.toFixed(1)}</span>
                   </span>
                   <input type="range" min="1.6" max="25" step="0.1" value={gravity} onChange={(e) => setGravity(parseFloat(e.target.value))} className="w-full lab-slider" />
                 </label>
@@ -466,27 +466,27 @@ export default function PhysicsLabPage() {
 
             {/* Kinematics Chart */}
             <div className="sheet p-6 space-y-4">
-              <h2 className="font-serif-display text-lg text-[#18181b]">
+              <h2 className="font-serif-display text-lg text-[#111827]">
                 Kinematics Plot (Time Series)
               </h2>
               <div className="h-60 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={simData}>
-                    <CartesianGrid strokeDasharray="3 4" stroke="#e7e4dc" />
-                    <XAxis dataKey="time" stroke="#71717a" tick={{ fontSize: 11 }} />
-                    <YAxis stroke="#71717a" tick={{ fontSize: 11 }} />
+                    <CartesianGrid strokeDasharray="3 4" stroke="#e5e7eb" />
+                    <XAxis dataKey="time" stroke="#6b7280" tick={{ fontSize: 11 }} />
+                    <YAxis stroke="#6b7280" tick={{ fontSize: 11 }} />
                     <Tooltip
                       contentStyle={{
                         backgroundColor: '#ffffff',
-                        borderColor: '#c7c2b6',
+                        borderColor: '#d1d5db',
                         borderRadius: '2px',
                         fontSize: '12px',
                       }}
                     />
                     <Legend wrapperStyle={{ fontSize: '11px' }} />
-                    <Line type="monotone" dataKey="altitude" stroke="#1b365d" name="Altitude (m)" strokeWidth={2} dot={false} />
-                    <Line type="monotone" dataKey="velocity" stroke="#9c4221" name="Velocity (m/s)" strokeWidth={2} dot={false} />
-                    <Line type="monotone" dataKey="distance" stroke="#265947" name="Distance (m)" strokeWidth={1.75} dot={false} />
+                    <Line type="monotone" dataKey="altitude" stroke="#111827" name="Altitude (m)" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="velocity" stroke="#dc2626" name="Velocity (m/s)" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="distance" stroke="#15803d" name="Distance (m)" strokeWidth={1.75} dot={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -495,11 +495,11 @@ export default function PhysicsLabPage() {
             {/* Recorded Experiment Runs */}
             {snapshots.length > 0 && (
               <div className="sheet p-6 space-y-3">
-                <div className="flex justify-between items-baseline rule-b border-[#e7e4dc] pb-2">
-                  <h2 className="font-serif-display text-lg text-[#18181b]">Recorded Runs</h2>
+                <div className="flex justify-between items-baseline rule-b border-[#e5e7eb] pb-2">
+                  <h2 className="font-serif-display text-lg text-[#111827]">Recorded Runs</h2>
                   <button
                     onClick={() => setSnapshots([])}
-                    className="font-mono-tech text-[11px] text-[#71717a] hover:text-[#18181b] cursor-pointer"
+                    className="font-mono-tech text-[11px] text-[#6b7280] hover:text-[#111827] cursor-pointer"
                   >
                     Clear table
                   </button>
@@ -507,7 +507,7 @@ export default function PhysicsLabPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs font-mono-tech">
                     <thead>
-                      <tr className="text-[10px] uppercase text-[#71717a] rule-b border-[#d8d4ca]">
+                      <tr className="text-[10px] uppercase text-[#6b7280] rule-b border-[#e5e7eb]">
                         <th className="py-2 pr-3">Experiment</th>
                         <th className="py-2 pr-3">v₀ / L</th>
                         <th className="py-2 pr-3">θ</th>
@@ -516,7 +516,7 @@ export default function PhysicsLabPage() {
                         <th className="py-2">Time</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#e7e4dc] text-[#27272a]">
+                    <tbody className="divide-y divide-[#e5e7eb] text-[#1f2937]">
                       {snapshots.map((s) => (
                         <tr key={s.id}>
                           <td className="py-2 pr-3 capitalize">{s.experiment}</td>
@@ -538,7 +538,7 @@ export default function PhysicsLabPage() {
           <div className="lg:col-span-4">
             {!quizMode ? (
               <div className="sheet p-6 space-y-4">
-                <h2 className="font-serif-display text-xl text-[#18181b] rule-b border-[#e7e4dc] pb-3">
+                <h2 className="font-serif-display text-xl text-[#111827] rule-b border-[#e5e7eb] pb-3">
                   Concept Notes
                 </h2>
                 <div className="space-y-2">
@@ -550,7 +550,7 @@ export default function PhysicsLabPage() {
                     <button
                       key={prompt}
                       onClick={() => setTutorQuestion(prompt)}
-                      className="w-full text-left px-3 py-2 text-xs rounded-sm border border-[#e7e4dc] bg-[#faf9f5] hover:border-[#1b365d] text-[#3f3f46] cursor-pointer"
+                      className="w-full text-left px-3 py-2 text-xs rounded-lg border border-[#e5e7eb] bg-[#f9fafb] hover:border-[#111827] text-[#374151] cursor-pointer"
                     >
                       {prompt}
                     </button>
@@ -559,30 +559,30 @@ export default function PhysicsLabPage() {
                 <textarea
                   value={tutorQuestion}
                   onChange={(e) => setTutorQuestion(e.target.value)}
-                  className="w-full h-20 p-2.5 text-xs bg-white border border-[#c7c2b6] rounded-sm focus:outline-none focus:border-[#1b365d] resize-none"
+                  className="w-full h-20 p-2.5 text-xs bg-white border border-[#d1d5db] rounded-lg focus:outline-none focus:border-[#111827] resize-none"
                 />
                 <button
                   onClick={() => setTutorAnswer(generateExplanation(`${experiment} ${tutorQuestion}`))}
-                  className="w-full py-2 text-xs font-medium bg-[#1b365d] hover:bg-[#132744] text-white rounded-sm cursor-pointer"
+                  className="w-full py-2 text-xs font-medium bg-[#111827] hover:bg-[#1f2937] text-white rounded-lg cursor-pointer"
                 >
                   Explain Concept
                 </button>
                 {tutorAnswer && (
-                  <div className="border-l-2 border-[#234e70] pl-3.5 py-1 text-xs text-[#3f3f46] whitespace-pre-line leading-relaxed">
+                  <div className="border-l-2 border-[#2563eb] pl-3.5 py-1 text-xs text-[#374151] whitespace-pre-line leading-relaxed">
                     {tutorAnswer}
                   </div>
                 )}
               </div>
             ) : (
               <div className="sheet p-6 space-y-5">
-                <div className="flex items-baseline justify-between rule-b border-[#e7e4dc] pb-3">
-                  <h2 className="font-serif-display text-xl text-[#18181b]">Mechanics Quiz</h2>
+                <div className="flex items-baseline justify-between rule-b border-[#e5e7eb] pb-3">
+                  <h2 className="font-serif-display text-xl text-[#111827]">Mechanics Quiz</h2>
                   <button
                     onClick={() => {
                       setQuizMode(false);
                       setQuizResult(null);
                     }}
-                    className="font-mono-tech text-[11px] text-[#71717a] hover:text-[#18181b] cursor-pointer"
+                    className="font-mono-tech text-[11px] text-[#6b7280] hover:text-[#111827] cursor-pointer"
                   >
                     Close
                   </button>
@@ -592,19 +592,19 @@ export default function PhysicsLabPage() {
                   <div className="space-y-5 max-h-[420px] overflow-y-auto pr-1">
                     {quizQuestions.map((q, idx) => (
                       <div key={q.id} className="space-y-2">
-                        <div className="font-mono-tech text-[10px] text-[#71717a]">
+                        <div className="font-mono-tech text-[10px] text-[#6b7280]">
                           QUESTION {idx + 1} / {quizQuestions.length}
                         </div>
-                        <p className="text-sm font-medium text-[#18181b]">{q.question_text}</p>
+                        <p className="text-sm font-medium text-[#111827]">{q.question_text}</p>
                         <div className="grid grid-cols-1 gap-1.5">
                           {q.options.map((opt) => (
                             <button
                               key={opt}
                               onClick={() => setAnswers((p) => ({ ...p, [q.id]: opt }))}
-                              className={`text-left px-3 py-2 text-xs rounded-sm border cursor-pointer ${
+                              className={`text-left px-3 py-2 text-xs rounded-lg border cursor-pointer ${
                                 answers[q.id] === opt
-                                  ? 'bg-[#edf2f7] border-[#234e70] text-[#18181b] font-medium'
-                                  : 'bg-white border-[#d8d4ca] text-[#4a4a50]'
+                                  ? 'bg-[#eff6ff] border-[#2563eb] text-[#111827] font-medium'
+                                  : 'bg-white border-[#e5e7eb] text-[#4b5563]'
                               }`}
                             >
                               {opt}
@@ -617,29 +617,29 @@ export default function PhysicsLabPage() {
                 ) : (
                   <div className="space-y-4 max-h-[420px] overflow-y-auto pr-1">
                     <div className="sheet-subtle p-4 text-center space-y-1">
-                      <div className="font-serif-display text-xl text-[#18181b]">
+                      <div className="font-serif-display text-xl text-[#111827]">
                         Score: {quizResult.score} / {quizResult.total}
                       </div>
-                      <div className="font-mono-tech text-xs text-[#234e70]">
+                      <div className="font-mono-tech text-xs text-[#2563eb]">
                         +{quizResult.xp_gained} XP {quizResult.passed ? '· Passed' : '· Review recommended'}
                       </div>
                     </div>
                     {quizQuestions.map((q, idx) => {
                       const fb = quizResult.explanations[q.id];
                       return (
-                        <div key={q.id} className="rule-b border-[#e7e4dc] pb-3 text-xs space-y-1">
-                          <div className="flex items-start gap-1.5 font-medium text-[#18181b]">
+                        <div key={q.id} className="rule-b border-[#e5e7eb] pb-3 text-xs space-y-1">
+                          <div className="flex items-start gap-1.5 font-medium text-[#111827]">
                             {fb?.correct ? (
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#265947] mt-0.5 shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d] mt-0.5 shrink-0" />
                             ) : (
-                              <AlertCircle className="w-3.5 h-3.5 text-[#9c4221] mt-0.5 shrink-0" />
+                              <AlertCircle className="w-3.5 h-3.5 text-[#dc2626] mt-0.5 shrink-0" />
                             )}
                             <span>{idx + 1}. {q.question_text}</span>
                           </div>
-                          <div className="text-[#234e70] font-mono-tech text-[11px]">
+                          <div className="text-[#2563eb] font-mono-tech text-[11px]">
                             Answer: {q.correct_answer}
                           </div>
-                          <p className="text-[#52525b] leading-relaxed">{q.explanation}</p>
+                          <p className="text-[#4b5563] leading-relaxed">{q.explanation}</p>
                         </div>
                       );
                     })}
@@ -657,7 +657,7 @@ export default function PhysicsLabPage() {
                       setQuizResult(submitQuizAttempt('physics-lab', answers));
                     }
                   }}
-                  className="w-full py-2.5 text-xs font-medium bg-[#234e70] hover:bg-[#193952] text-white rounded-sm cursor-pointer"
+                  className="w-full py-2.5 text-xs font-medium bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-lg cursor-pointer"
                 >
                   {quizResult ? 'Retake Quiz' : 'Submit Answers'}
                 </button>

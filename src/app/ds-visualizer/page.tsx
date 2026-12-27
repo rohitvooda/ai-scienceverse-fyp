@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import { useStore, type QuizSubmissionResult } from '@/store/useStore';
@@ -246,13 +246,13 @@ export default function DSVisualizerPage() {
       <g key={node.value}>
         {node.leftPos && (
           <>
-            <line x1={node.x} y1={node.y} x2={node.leftPos.x} y2={node.leftPos.y} stroke="#c7c2b6" strokeWidth="1.5" />
+            <line x1={node.x} y1={node.y} x2={node.leftPos.x} y2={node.leftPos.y} stroke="#d1d5db" strokeWidth="1.5" />
             {renderBSTSvg(node.leftPos)}
           </>
         )}
         {node.rightPos && (
           <>
-            <line x1={node.x} y1={node.y} x2={node.rightPos.x} y2={node.rightPos.y} stroke="#c7c2b6" strokeWidth="1.5" />
+            <line x1={node.x} y1={node.y} x2={node.rightPos.x} y2={node.rightPos.y} stroke="#d1d5db" strokeWidth="1.5" />
             {renderBSTSvg(node.rightPos)}
           </>
         )}
@@ -260,15 +260,15 @@ export default function DSVisualizerPage() {
           cx={node.x}
           cy={node.y}
           r="18"
-          fill={active ? '#1b365d' : '#ffffff'}
-          stroke={active ? '#1b365d' : '#5c3d2e'}
+          fill={active ? '#111827' : '#ffffff'}
+          stroke={active ? '#111827' : '#c2410c'}
           strokeWidth="2"
         />
         <text
           x={node.x}
           y={node.y + 4}
           textAnchor="middle"
-          fill={active ? '#ffffff' : '#18181b'}
+          fill={active ? '#ffffff' : '#111827'}
           fontSize="11"
           fontFamily="IBM Plex Mono, monospace"
           fontWeight="600"
@@ -280,19 +280,19 @@ export default function DSVisualizerPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f6f4ef] pb-16">
+    <div className="min-h-screen flex flex-col bg-[#ffffff] pb-16">
       <Header />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-5 md:px-8 py-10 space-y-8">
         <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4 pb-6 rule-b">
           <div className="space-y-1.5">
-            <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#5c3d2e] font-semibold">
+            <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#c2410c] font-semibold">
               Lab 03 · Computer Science
             </div>
-            <h1 className="font-serif-display text-3xl sm:text-4xl text-[#18181b]">
+            <h1 className="font-serif-display text-3xl sm:text-4xl text-[#111827]">
               Data Structures &amp; Algorithms
             </h1>
-            <p className="text-sm text-[#4a4a50]">
+            <p className="text-sm text-[#4b5563]">
               Animate operations, compare balanced vs. skewed BSTs, and trace depth-first traversals.
             </p>
           </div>
@@ -302,14 +302,14 @@ export default function DSVisualizerPage() {
               setQuizResult(null);
               setQuizMode(true);
             }}
-            className="px-4 py-2 text-xs font-medium bg-[#1b365d] hover:bg-[#132744] text-white rounded-sm cursor-pointer shrink-0"
+            className="px-4 py-2 text-xs font-medium bg-[#111827] hover:bg-[#1f2937] text-white rounded-lg cursor-pointer shrink-0"
           >
             Take Quiz
           </button>
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-6 rule-b border-[#d8d4ca] overflow-x-auto">
+        <div className="flex gap-6 rule-b border-[#e5e7eb] overflow-x-auto">
           {([
             { id: 'array', label: 'Array' },
             { id: 'stack', label: 'Stack (LIFO)' },
@@ -322,8 +322,8 @@ export default function DSVisualizerPage() {
               onClick={() => setTopic(tab.id)}
               className={`pb-3 text-sm border-b-2 whitespace-nowrap cursor-pointer ${
                 topic === tab.id
-                  ? 'border-[#5c3d2e] text-[#18181b] font-semibold'
-                  : 'border-transparent text-[#71717a] hover:text-[#18181b]'
+                  ? 'border-[#c2410c] text-[#111827] font-semibold'
+                  : 'border-transparent text-[#6b7280] hover:text-[#111827]'
               }`}
             >
               {tab.label}
@@ -338,7 +338,7 @@ export default function DSVisualizerPage() {
                 <div
                   className={`flex gap-3 items-center justify-center ${
                     topic === 'stack'
-                      ? 'flex-col-reverse justify-end w-36 min-h-[250px] border-x border-b border-[#18181b] px-4 pb-3 bg-[#faf9f5]'
+                      ? 'flex-col-reverse justify-end w-36 min-h-[250px] border-x border-b border-[#111827] px-4 pb-3 bg-[#f9fafb]'
                       : 'flex-wrap'
                   }`}
                 >
@@ -347,14 +347,14 @@ export default function DSVisualizerPage() {
                     return (
                       <div key={`${el}-${idx}`} className="flex items-center">
                         <div
-                          className={`w-14 h-12 rounded-sm border flex flex-col items-center justify-center font-mono-tech transition-colors ${
+                          className={`w-14 h-12 rounded-lg border flex flex-col items-center justify-center font-mono-tech transition-colors ${
                             active
-                              ? 'bg-[#1b365d] border-[#1b365d] text-white'
-                              : 'bg-[#faf9f5] border-[#a8a29e] text-[#18181b]'
+                              ? 'bg-[#111827] border-[#111827] text-white'
+                              : 'bg-[#f9fafb] border-[#d1d5db] text-[#111827]'
                           }`}
                         >
                           <span className="text-xs font-semibold">{el}</span>
-                          <span className={`text-[9px] ${active ? 'text-slate-200' : 'text-[#71717a]'}`}>
+                          <span className={`text-[9px] ${active ? 'text-slate-200' : 'text-[#6b7280]'}`}>
                             {topic === 'array'
                               ? `[${idx}]`
                               : topic === 'stack' && idx === elements.length - 1
@@ -369,13 +369,13 @@ export default function DSVisualizerPage() {
                           </span>
                         </div>
                         {topic === 'linkedlist' && idx < elements.length - 1 && (
-                          <ArrowRight className="w-4 h-4 text-[#71717a] mx-1" />
+                          <ArrowRight className="w-4 h-4 text-[#6b7280] mx-1" />
                         )}
                       </div>
                     );
                   })}
                   {elements.length === 0 && (
-                    <span className="font-mono-tech text-xs text-[#71717a]">Empty</span>
+                    <span className="font-mono-tech text-xs text-[#6b7280]">Empty</span>
                   )}
                 </div>
               ) : (
@@ -383,18 +383,18 @@ export default function DSVisualizerPage() {
                   {positionedBST ? (
                     renderBSTSvg(positionedBST)
                   ) : (
-                    <text x="300" y="145" textAnchor="middle" fill="#71717a" fontSize="12" fontFamily="IBM Plex Mono, monospace">
+                    <text x="300" y="145" textAnchor="middle" fill="#6b7280" fontSize="12" fontFamily="IBM Plex Mono, monospace">
                       BST is empty — insert a number or load a preset
                     </text>
                   )}
                 </svg>
               )}
 
-              <div className="w-full mt-4 pt-3 rule-t border-[#e7e4dc] flex items-center justify-between font-mono-tech text-[11px] text-[#4a4a50]">
+              <div className="w-full mt-4 pt-3 rule-t border-[#e5e7eb] flex items-center justify-between font-mono-tech text-[11px] text-[#4b5563]">
                 <span>{activeStep}</span>
                 <button
                   onClick={() => initializeData(topic)}
-                  className="flex items-center gap-1 text-[#71717a] hover:text-[#18181b] cursor-pointer"
+                  className="flex items-center gap-1 text-[#6b7280] hover:text-[#111827] cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" /> Reset
                 </button>
@@ -406,14 +406,14 @@ export default function DSVisualizerPage() {
               <div className="sheet-subtle p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap gap-1.5">
-                    <span className="font-mono-tech text-[10px] uppercase text-[#71717a] self-center mr-1">
+                    <span className="font-mono-tech text-[10px] uppercase text-[#6b7280] self-center mr-1">
                       Traverse:
                     </span>
                     {(['inorder', 'preorder', 'postorder'] as const).map((ord) => (
                       <button
                         key={ord}
                         onClick={() => runTraversal(ord)}
-                        className="px-2.5 py-1 text-[11px] font-mono-tech bg-white border border-[#c7c2b6] hover:border-[#1b365d] rounded-sm cursor-pointer"
+                        className="px-2.5 py-1 text-[11px] font-mono-tech bg-white border border-[#d1d5db] hover:border-[#111827] rounded-lg cursor-pointer"
                       >
                         {ord}
                       </button>
@@ -422,20 +422,20 @@ export default function DSVisualizerPage() {
                   <div className="flex gap-1.5">
                     <button
                       onClick={() => loadBSTPreset('balanced')}
-                      className="px-2.5 py-1 text-[11px] font-mono-tech bg-white border border-[#c7c2b6] hover:border-[#265947] text-[#265947] rounded-sm cursor-pointer"
+                      className="px-2.5 py-1 text-[11px] font-mono-tech bg-white border border-[#d1d5db] hover:border-[#15803d] text-[#15803d] rounded-lg cursor-pointer"
                     >
                       Balanced
                     </button>
                     <button
                       onClick={() => loadBSTPreset('skewed')}
-                      className="px-2.5 py-1 text-[11px] font-mono-tech bg-white border border-[#c7c2b6] hover:border-[#9c4221] text-[#9c4221] rounded-sm cursor-pointer"
+                      className="px-2.5 py-1 text-[11px] font-mono-tech bg-white border border-[#d1d5db] hover:border-[#dc2626] text-[#dc2626] rounded-lg cursor-pointer"
                     >
                       Skewed
                     </button>
                   </div>
                 </div>
                 {traversalOutput.length > 0 && (
-                  <div className="font-mono-tech text-xs text-[#1b365d]">
+                  <div className="font-mono-tech text-xs text-[#111827]">
                     Output: [{traversalOutput.join(' → ')}]
                   </div>
                 )}
@@ -450,23 +450,23 @@ export default function DSVisualizerPage() {
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleInsert()}
                 placeholder={topic === 'array' ? 'Value (or index for delete)' : 'Integer value'}
-                className="flex-1 min-w-[160px] px-3 py-2 text-xs font-mono-tech bg-[#faf9f5] border border-[#c7c2b6] rounded-sm focus:outline-none focus:border-[#1b365d]"
+                className="flex-1 min-w-[160px] px-3 py-2 text-xs font-mono-tech bg-[#f9fafb] border border-[#d1d5db] rounded-lg focus:outline-none focus:border-[#111827]"
               />
               <button
                 onClick={handleInsert}
-                className="px-4 py-2 text-xs font-medium bg-[#1b365d] hover:bg-[#132744] text-white rounded-sm cursor-pointer"
+                className="px-4 py-2 text-xs font-medium bg-[#111827] hover:bg-[#1f2937] text-white rounded-lg cursor-pointer"
               >
                 Insert
               </button>
               <button
                 onClick={handleDelete}
-                className="px-4 py-2 text-xs font-medium bg-white border border-[#c7c2b6] hover:bg-[#f6f4ef] text-[#9c4221] rounded-sm cursor-pointer"
+                className="px-4 py-2 text-xs font-medium bg-white border border-[#d1d5db] hover:bg-[#ffffff] text-[#dc2626] rounded-lg cursor-pointer"
               >
                 {topic === 'bst' ? 'Clear' : 'Delete'}
               </button>
               <button
                 onClick={handleSearch}
-                className="px-4 py-2 text-xs font-medium bg-white border border-[#c7c2b6] hover:bg-[#f6f4ef] text-[#18181b] rounded-sm cursor-pointer"
+                className="px-4 py-2 text-xs font-medium bg-white border border-[#d1d5db] hover:bg-[#ffffff] text-[#111827] rounded-lg cursor-pointer"
               >
                 Search
               </button>
@@ -474,13 +474,13 @@ export default function DSVisualizerPage() {
 
             {/* Big-O Complexity Table */}
             <div className="sheet p-6 space-y-3">
-              <h2 className="font-serif-display text-lg text-[#18181b] rule-b border-[#e7e4dc] pb-2">
+              <h2 className="font-serif-display text-lg text-[#111827] rule-b border-[#e5e7eb] pb-2">
                 Time &amp; Space Complexity Reference
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs font-mono-tech">
                   <thead>
-                    <tr className="text-[10px] uppercase text-[#71717a] rule-b border-[#d8d4ca]">
+                    <tr className="text-[10px] uppercase text-[#6b7280] rule-b border-[#e5e7eb]">
                       <th className="py-2 pr-3">Structure</th>
                       <th className="py-2 pr-3">Access</th>
                       <th className="py-2 pr-3">Search</th>
@@ -489,11 +489,11 @@ export default function DSVisualizerPage() {
                       <th className="py-2">Space</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#e7e4dc]">
+                  <tbody className="divide-y divide-[#e5e7eb]">
                     {COMPLEXITY_TABLE.map((row) => (
                       <tr
                         key={row.key}
-                        className={row.key === topic ? 'bg-[#f1ede3] font-semibold text-[#18181b]' : 'text-[#4a4a50]'}
+                        className={row.key === topic ? 'bg-[#fff7ed] font-semibold text-[#111827]' : 'text-[#4b5563]'}
                       >
                         <td className="py-2 pr-3">{row.structure}</td>
                         <td className="py-2 pr-3">{row.access}</td>
@@ -506,7 +506,7 @@ export default function DSVisualizerPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-[11px] text-[#71717a]">
+              <p className="text-[11px] text-[#6b7280]">
                 * Appending/removing at the end of a dynamic array is O(1) amortized; arbitrary middle operations shift elements in O(N).
               </p>
             </div>
@@ -516,34 +516,34 @@ export default function DSVisualizerPage() {
           <div className="lg:col-span-4">
             {!quizMode ? (
               <div className="sheet p-6 space-y-4">
-                <h2 className="font-serif-display text-xl text-[#18181b] rule-b border-[#e7e4dc] pb-3">
+                <h2 className="font-serif-display text-xl text-[#111827] rule-b border-[#e5e7eb] pb-3">
                   Operation Notes
                 </h2>
-                <p className="text-xs text-[#4a4a50] leading-relaxed">
+                <p className="text-xs text-[#4b5563] leading-relaxed">
                   Run an operation or traversal, then inspect its conceptual summary and complexity trade-offs.
                 </p>
                 <button
                   onClick={() => setAnalysisNote(generateExplanation(topic, activeStep))}
-                  className="w-full py-2 text-xs font-medium bg-[#1b365d] hover:bg-[#132744] text-white rounded-sm cursor-pointer"
+                  className="w-full py-2 text-xs font-medium bg-[#111827] hover:bg-[#1f2937] text-white rounded-lg cursor-pointer"
                 >
                   Summarize Active Structure
                 </button>
                 {analysisNote && (
-                  <div className="border-l-2 border-[#5c3d2e] pl-3.5 py-1 text-xs text-[#3f3f46] whitespace-pre-line leading-relaxed">
+                  <div className="border-l-2 border-[#c2410c] pl-3.5 py-1 text-xs text-[#374151] whitespace-pre-line leading-relaxed">
                     {analysisNote}
                   </div>
                 )}
               </div>
             ) : (
               <div className="sheet p-6 space-y-5">
-                <div className="flex items-baseline justify-between rule-b border-[#e7e4dc] pb-3">
-                  <h2 className="font-serif-display text-xl text-[#18181b]">Algorithms Quiz</h2>
+                <div className="flex items-baseline justify-between rule-b border-[#e5e7eb] pb-3">
+                  <h2 className="font-serif-display text-xl text-[#111827]">Algorithms Quiz</h2>
                   <button
                     onClick={() => {
                       setQuizMode(false);
                       setQuizResult(null);
                     }}
-                    className="font-mono-tech text-[11px] text-[#71717a] hover:text-[#18181b] cursor-pointer"
+                    className="font-mono-tech text-[11px] text-[#6b7280] hover:text-[#111827] cursor-pointer"
                   >
                     Close
                   </button>
@@ -553,19 +553,19 @@ export default function DSVisualizerPage() {
                   <div className="space-y-5 max-h-[420px] overflow-y-auto pr-1">
                     {quizQuestions.map((q, idx) => (
                       <div key={q.id} className="space-y-2">
-                        <div className="font-mono-tech text-[10px] text-[#71717a]">
+                        <div className="font-mono-tech text-[10px] text-[#6b7280]">
                           QUESTION {idx + 1} / {quizQuestions.length}
                         </div>
-                        <p className="text-sm font-medium text-[#18181b]">{q.question_text}</p>
+                        <p className="text-sm font-medium text-[#111827]">{q.question_text}</p>
                         <div className="grid grid-cols-1 gap-1.5">
                           {q.options.map((opt) => (
                             <button
                               key={opt}
                               onClick={() => setAnswers((p) => ({ ...p, [q.id]: opt }))}
-                              className={`text-left px-3 py-2 text-xs rounded-sm border cursor-pointer ${
+                              className={`text-left px-3 py-2 text-xs rounded-lg border cursor-pointer ${
                                 answers[q.id] === opt
-                                  ? 'bg-[#f4efeb] border-[#5c3d2e] text-[#18181b] font-medium'
-                                  : 'bg-white border-[#d8d4ca] text-[#4a4a50]'
+                                  ? 'bg-[#fff7ed] border-[#c2410c] text-[#111827] font-medium'
+                                  : 'bg-white border-[#e5e7eb] text-[#4b5563]'
                               }`}
                             >
                               {opt}
@@ -578,29 +578,29 @@ export default function DSVisualizerPage() {
                 ) : (
                   <div className="space-y-4 max-h-[420px] overflow-y-auto pr-1">
                     <div className="sheet-subtle p-4 text-center space-y-1">
-                      <div className="font-serif-display text-xl text-[#18181b]">
+                      <div className="font-serif-display text-xl text-[#111827]">
                         Score: {quizResult.score} / {quizResult.total}
                       </div>
-                      <div className="font-mono-tech text-xs text-[#5c3d2e]">
+                      <div className="font-mono-tech text-xs text-[#c2410c]">
                         +{quizResult.xp_gained} XP {quizResult.passed ? '· Passed' : '· Review recommended'}
                       </div>
                     </div>
                     {quizQuestions.map((q, idx) => {
                       const fb = quizResult.explanations[q.id];
                       return (
-                        <div key={q.id} className="rule-b border-[#e7e4dc] pb-3 text-xs space-y-1">
-                          <div className="flex items-start gap-1.5 font-medium text-[#18181b]">
+                        <div key={q.id} className="rule-b border-[#e5e7eb] pb-3 text-xs space-y-1">
+                          <div className="flex items-start gap-1.5 font-medium text-[#111827]">
                             {fb?.correct ? (
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#265947] mt-0.5 shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d] mt-0.5 shrink-0" />
                             ) : (
-                              <AlertCircle className="w-3.5 h-3.5 text-[#9c4221] mt-0.5 shrink-0" />
+                              <AlertCircle className="w-3.5 h-3.5 text-[#dc2626] mt-0.5 shrink-0" />
                             )}
                             <span>{idx + 1}. {q.question_text}</span>
                           </div>
-                          <div className="text-[#5c3d2e] font-mono-tech text-[11px]">
+                          <div className="text-[#c2410c] font-mono-tech text-[11px]">
                             Answer: {q.correct_answer}
                           </div>
-                          <p className="text-[#52525b] leading-relaxed">{q.explanation}</p>
+                          <p className="text-[#4b5563] leading-relaxed">{q.explanation}</p>
                         </div>
                       );
                     })}
@@ -618,7 +618,7 @@ export default function DSVisualizerPage() {
                       setQuizResult(submitQuizAttempt('ds-visualizer', answers));
                     }
                   }}
-                  className="w-full py-2.5 text-xs font-medium bg-[#5c3d2e] hover:bg-[#472e22] text-white rounded-sm cursor-pointer"
+                  className="w-full py-2.5 text-xs font-medium bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-lg cursor-pointer"
                 >
                   {quizResult ? 'Retake Quiz' : 'Submit Answers'}
                 </button>

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
@@ -26,7 +26,7 @@ const organelles: Organelle[] = [
   {
     name: 'Nucleus',
     key: 'nucleus',
-    color: '#1b365d',
+    color: '#111827',
     cellTypes: ['animal', 'plant'],
     description:
       'Houses chromosomal DNA and coordinates transcription, growth, and mitotic division.',
@@ -36,7 +36,7 @@ const organelles: Organelle[] = [
   {
     name: 'Mitochondria',
     key: 'mitochondria',
-    color: '#9c4221',
+    color: '#dc2626',
     cellTypes: ['animal', 'plant'],
     description:
       'Performs aerobic cellular respiration to synthesize ATP from glucose and oxygen.',
@@ -46,7 +46,7 @@ const organelles: Organelle[] = [
   {
     name: 'Ribosomes',
     key: 'ribosomes',
-    color: '#234e70',
+    color: '#2563eb',
     cellTypes: ['animal', 'plant'],
     description:
       'Translates messenger RNA (mRNA) sequences into folded polypeptide chains.',
@@ -86,7 +86,7 @@ const organelles: Organelle[] = [
   {
     name: 'Cell Wall',
     key: 'cell-wall',
-    color: '#265947',
+    color: '#15803d',
     cellTypes: ['plant'],
     description:
       'Rigid cellulose outer layer surrounding the plasma membrane of plant cells.',
@@ -118,8 +118,8 @@ const organelles: Organelle[] = [
 const Cell3DCanvas = dynamic(() => import('@/components/Cell3DCanvas'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full min-h-[430px] flex items-center justify-center bg-[#faf9f5]">
-      <span className="font-mono-tech text-xs text-[#71717a]">Initializing 3D specimen...</span>
+    <div className="w-full h-full min-h-[430px] flex items-center justify-center bg-[#f9fafb]">
+      <span className="font-mono-tech text-xs text-[#6b7280]">Initializing 3D specimen...</span>
     </div>
   ),
 });
@@ -186,34 +186,34 @@ export default function CellExplorerPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f6f4ef] pb-16">
+    <div className="min-h-screen flex flex-col bg-[#ffffff] pb-16">
       <Header />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-5 md:px-8 py-10 space-y-10">
         {/* Heading */}
         <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4 pb-6 rule-b">
           <div className="space-y-1.5">
-            <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#265947] font-semibold">
+            <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#15803d] font-semibold">
               Lab 01 · Cell Biology
             </div>
-            <h1 className="font-serif-display text-3xl sm:text-4xl text-[#18181b]">
+            <h1 className="font-serif-display text-3xl sm:text-4xl text-[#111827]">
               Eukaryotic Cell Explorer
             </h1>
-            <p className="text-sm text-[#4a4a50]">
+            <p className="text-sm text-[#4b5563]">
               Compare Animal and Plant cell architecture interactively in 3D.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex border border-[#c7c2b6] rounded-sm bg-white overflow-hidden text-xs">
+            <div className="inline-flex border border-[#d1d5db] rounded-lg bg-white overflow-hidden text-xs">
               {(['animal', 'plant'] as CellType[]).map((type) => (
                 <button
                   key={type}
                   onClick={() => switchCellType(type)}
                   className={`px-3.5 py-2 capitalize cursor-pointer transition-colors ${
                     cellType === type
-                      ? 'bg-[#265947] text-white font-medium'
-                      : 'text-[#4a4a50] hover:bg-[#f6f4ef]'
+                      ? 'bg-[#15803d] text-white font-medium'
+                      : 'text-[#4b5563] hover:bg-[#ffffff]'
                   }`}
                 >
                   {type} Cell
@@ -226,7 +226,7 @@ export default function CellExplorerPage() {
                 setQuizResult(null);
                 setQuizMode(true);
               }}
-              className="px-4 py-2 text-xs font-medium bg-[#1b365d] hover:bg-[#132744] text-white rounded-sm cursor-pointer"
+              className="px-4 py-2 text-xs font-medium bg-[#111827] hover:bg-[#1f2937] text-white rounded-lg cursor-pointer"
             >
               Take Quiz
             </button>
@@ -243,9 +243,9 @@ export default function CellExplorerPage() {
                 selectedKey={selectedOrganelle.key}
                 onSelectOrganelle={selectByKey}
               />
-              <div className="absolute bottom-3 left-3 right-3 flex justify-between items-center bg-white/95 border border-[#d8d4ca] px-3 py-1.5 rounded-sm font-mono-tech text-[11px] text-[#52525b]">
+              <div className="absolute bottom-3 left-3 right-3 flex justify-between items-center bg-white/95 border border-[#e5e7eb] px-3 py-1.5 rounded-lg font-mono-tech text-[11px] text-[#4b5563]">
                 <span>Drag to rotate · Scroll to zoom · Click organelle</span>
-                <span className="text-[#265947]">{visibleOrganelles.length} structures</span>
+                <span className="text-[#15803d]">{visibleOrganelles.length} structures</span>
               </div>
             </div>
 
@@ -257,10 +257,10 @@ export default function CellExplorerPage() {
                   <button
                     key={o.key}
                     onClick={() => selectByKey(o.key)}
-                    className={`px-3 py-1.5 text-xs rounded-sm border flex items-center gap-2 cursor-pointer transition-colors ${
+                    className={`px-3 py-1.5 text-xs rounded-lg border flex items-center gap-2 cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[#18181b] text-white border-[#18181b]'
-                        : 'bg-white text-[#3f3f46] border-[#d8d4ca] hover:border-[#18181b]'
+                        ? 'bg-[#111827] text-white border-[#111827]'
+                        : 'bg-white text-[#374151] border-[#e5e7eb] hover:border-[#111827]'
                     }`}
                   >
                     <span
@@ -278,36 +278,36 @@ export default function CellExplorerPage() {
           <div className="lg:col-span-5">
             {!quizMode ? (
               <div className="sheet p-6 space-y-5">
-                <div className="flex items-baseline justify-between rule-b border-[#e7e4dc] pb-3">
-                  <h2 className="font-serif-display text-2xl text-[#18181b]">
+                <div className="flex items-baseline justify-between rule-b border-[#e5e7eb] pb-3">
+                  <h2 className="font-serif-display text-2xl text-[#111827]">
                     {selectedOrganelle.name}
                   </h2>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#71717a]">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#6b7280]">
                     {selectedOrganelle.cellTypes.length === 2 ? 'Animal & Plant' : 'Plant Only'}
                   </span>
                 </div>
 
                 <div className="space-y-4">
                   <div>
-                    <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#71717a] mb-1">
+                    <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#6b7280] mb-1">
                       Function
                     </div>
-                    <p className="text-sm text-[#27272a] leading-relaxed">
+                    <p className="text-sm text-[#1f2937] leading-relaxed">
                       {selectedOrganelle.description}
                     </p>
                   </div>
 
                   <div className="sheet-subtle p-4">
-                    <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#71717a] mb-1">
+                    <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#6b7280] mb-1">
                       Key Structural Note
                     </div>
-                    <p className="text-xs text-[#4a4a50] leading-relaxed">
+                    <p className="text-xs text-[#4b5563] leading-relaxed">
                       {selectedOrganelle.facts}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-4 rule-t border-[#e7e4dc] space-y-4">
+                <div className="pt-4 rule-t border-[#e5e7eb] space-y-4">
                   <div className="flex gap-2">
                     <button
                       onClick={() =>
@@ -318,7 +318,7 @@ export default function CellExplorerPage() {
                           )
                         )
                       }
-                      className="flex-1 py-2 px-3 text-xs font-medium bg-[#1b365d] hover:bg-[#132744] text-white rounded-sm cursor-pointer"
+                      className="flex-1 py-2 px-3 text-xs font-medium bg-[#111827] hover:bg-[#1f2937] text-white rounded-lg cursor-pointer"
                     >
                       Plain-Language Explanation
                     </button>
@@ -328,7 +328,7 @@ export default function CellExplorerPage() {
                           ? stopSpeaking()
                           : speakText(simpleNote || selectedOrganelle.description)
                       }
-                      className="py-2 px-3 text-xs font-medium bg-white border border-[#c7c2b6] hover:bg-[#f6f4ef] text-[#18181b] rounded-sm flex items-center gap-1.5 cursor-pointer"
+                      className="py-2 px-3 text-xs font-medium bg-white border border-[#d1d5db] hover:bg-[#ffffff] text-[#111827] rounded-lg flex items-center gap-1.5 cursor-pointer"
                     >
                       {isReading ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                       {isReading ? 'Stop' : 'Listen'}
@@ -336,7 +336,7 @@ export default function CellExplorerPage() {
                   </div>
 
                   {simpleNote && (
-                    <div className="border-l-2 border-[#265947] pl-4 py-1 text-xs text-[#3f3f46] whitespace-pre-line leading-relaxed">
+                    <div className="border-l-2 border-[#15803d] pl-4 py-1 text-xs text-[#374151] whitespace-pre-line leading-relaxed">
                       {simpleNote}
                     </div>
                   )}
@@ -344,8 +344,8 @@ export default function CellExplorerPage() {
               </div>
             ) : (
               <div className="sheet p-6 space-y-5">
-                <div className="flex items-baseline justify-between rule-b border-[#e7e4dc] pb-3">
-                  <h2 className="font-serif-display text-xl text-[#18181b]">
+                <div className="flex items-baseline justify-between rule-b border-[#e5e7eb] pb-3">
+                  <h2 className="font-serif-display text-xl text-[#111827]">
                     Cell Biology Quiz
                   </h2>
                   <button
@@ -353,7 +353,7 @@ export default function CellExplorerPage() {
                       setQuizMode(false);
                       setQuizResult(null);
                     }}
-                    className="font-mono-tech text-[11px] text-[#71717a] hover:text-[#18181b] cursor-pointer"
+                    className="font-mono-tech text-[11px] text-[#6b7280] hover:text-[#111827] cursor-pointer"
                   >
                     Close
                   </button>
@@ -363,19 +363,19 @@ export default function CellExplorerPage() {
                   <div className="space-y-5 max-h-[420px] overflow-y-auto pr-1">
                     {quizQuestions.map((q, idx) => (
                       <div key={q.id} className="space-y-2">
-                        <div className="font-mono-tech text-[10px] text-[#71717a]">
+                        <div className="font-mono-tech text-[10px] text-[#6b7280]">
                           QUESTION {idx + 1} / {quizQuestions.length}
                         </div>
-                        <p className="text-sm font-medium text-[#18181b]">{q.question_text}</p>
+                        <p className="text-sm font-medium text-[#111827]">{q.question_text}</p>
                         <div className="grid grid-cols-1 gap-1.5">
                           {q.options.map((opt) => (
                             <button
                               key={opt}
                               onClick={() => setAnswers((p) => ({ ...p, [q.id]: opt }))}
-                              className={`text-left px-3 py-2 text-xs rounded-sm border cursor-pointer transition-colors ${
+                              className={`text-left px-3 py-2 text-xs rounded-lg border cursor-pointer transition-colors ${
                                 answers[q.id] === opt
-                                  ? 'bg-[#edf3ef] border-[#265947] text-[#18181b] font-medium'
-                                  : 'bg-white border-[#d8d4ca] text-[#4a4a50] hover:bg-[#faf9f5]'
+                                  ? 'bg-[#f0fdf4] border-[#15803d] text-[#111827] font-medium'
+                                  : 'bg-white border-[#e5e7eb] text-[#4b5563] hover:bg-[#f9fafb]'
                               }`}
                             >
                               {opt}
@@ -388,14 +388,14 @@ export default function CellExplorerPage() {
                 ) : (
                   <div className="space-y-4 max-h-[420px] overflow-y-auto pr-1">
                     <div className="sheet-subtle p-4 text-center space-y-1">
-                      <div className="font-serif-display text-xl text-[#18181b]">
+                      <div className="font-serif-display text-xl text-[#111827]">
                         Score: {quizResult.score} / {quizResult.total}
                       </div>
-                      <div className="font-mono-tech text-xs text-[#265947]">
+                      <div className="font-mono-tech text-xs text-[#15803d]">
                         +{quizResult.xp_gained} XP {quizResult.passed ? '· Passed' : '· Review recommended'}
                       </div>
                       {quizResult.unlocked_badges.length > 0 && (
-                        <div className="text-xs text-[#1b365d] font-medium pt-1">
+                        <div className="text-xs text-[#111827] font-medium pt-1">
                           Badge unlocked: {quizResult.unlocked_badges.join(', ')}
                         </div>
                       )}
@@ -403,19 +403,19 @@ export default function CellExplorerPage() {
                     {quizQuestions.map((q, idx) => {
                       const fb = quizResult.explanations[q.id];
                       return (
-                        <div key={q.id} className="rule-b border-[#e7e4dc] pb-3 text-xs space-y-1">
-                          <div className="flex items-start gap-1.5 font-medium text-[#18181b]">
+                        <div key={q.id} className="rule-b border-[#e5e7eb] pb-3 text-xs space-y-1">
+                          <div className="flex items-start gap-1.5 font-medium text-[#111827]">
                             {fb?.correct ? (
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#265947] mt-0.5 shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d] mt-0.5 shrink-0" />
                             ) : (
-                              <AlertCircle className="w-3.5 h-3.5 text-[#9c4221] mt-0.5 shrink-0" />
+                              <AlertCircle className="w-3.5 h-3.5 text-[#dc2626] mt-0.5 shrink-0" />
                             )}
                             <span>{idx + 1}. {q.question_text}</span>
                           </div>
-                          <div className="text-[#265947] font-mono-tech text-[11px]">
+                          <div className="text-[#15803d] font-mono-tech text-[11px]">
                             Answer: {q.correct_answer}
                           </div>
-                          <p className="text-[#52525b] leading-relaxed">{q.explanation}</p>
+                          <p className="text-[#4b5563] leading-relaxed">{q.explanation}</p>
                         </div>
                       );
                     })}
@@ -433,7 +433,7 @@ export default function CellExplorerPage() {
                       setQuizResult(submitQuizAttempt('cell-explorer', answers));
                     }
                   }}
-                  className="w-full py-2.5 text-xs font-medium bg-[#265947] hover:bg-[#1e4638] text-white rounded-sm cursor-pointer"
+                  className="w-full py-2.5 text-xs font-medium bg-[#15803d] hover:bg-[#166534] text-white rounded-lg cursor-pointer"
                 >
                   {quizResult ? 'Retake Quiz' : 'Submit Answers'}
                 </button>
@@ -444,18 +444,18 @@ export default function CellExplorerPage() {
 
         {/* Animal vs. Plant Organelle Comparison Matrix */}
         <section className="sheet p-6 sm:p-8 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 rule-b border-[#e7e4dc] pb-3">
-            <h2 className="font-serif-display text-2xl text-[#18181b]">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 rule-b border-[#e5e7eb] pb-3">
+            <h2 className="font-serif-display text-2xl text-[#111827]">
               Animal vs. Plant Organelle Comparison
             </h2>
-            <span className="font-mono-tech text-[11px] text-[#71717a]">
+            <span className="font-mono-tech text-[11px] text-[#6b7280]">
               Reference Table 1.1
             </span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="font-mono-tech text-[11px] uppercase tracking-wider text-[#71717a] rule-b border-[#d8d4ca]">
+                <tr className="font-mono-tech text-[11px] uppercase tracking-wider text-[#6b7280] rule-b border-[#e5e7eb]">
                   <th className="py-2.5 pr-4 font-medium">Organelle</th>
                   <th className="py-2.5 pr-4 font-medium">Animal</th>
                   <th className="py-2.5 pr-4 font-medium">Plant</th>
@@ -463,14 +463,14 @@ export default function CellExplorerPage() {
                   <th className="py-2.5 font-medium">Primary Role</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e4dc] text-[#27272a]">
+              <tbody className="divide-y divide-[#e5e7eb] text-[#1f2937]">
                 {ORGANELLE_MATRIX.map((row) => (
-                  <tr key={row.organelle} className="hover:bg-[#faf9f5]">
-                    <td className="py-2.5 pr-4 font-medium text-[#18181b]">{row.organelle}</td>
+                  <tr key={row.organelle} className="hover:bg-[#f9fafb]">
+                    <td className="py-2.5 pr-4 font-medium text-[#111827]">{row.organelle}</td>
                     <td className="py-2.5 pr-4 font-mono-tech">{row.animal}</td>
                     <td className="py-2.5 pr-4 font-mono-tech">{row.plant}</td>
-                    <td className="py-2.5 pr-4 text-[#52525b]">{row.membrane}</td>
-                    <td className="py-2.5 text-[#4a4a50]">{row.role}</td>
+                    <td className="py-2.5 pr-4 text-[#4b5563]">{row.membrane}</td>
+                    <td className="py-2.5 text-[#4b5563]">{row.role}</td>
                   </tr>
                 ))}
               </tbody>
