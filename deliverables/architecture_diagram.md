@@ -1,73 +1,58 @@
-# System Architecture - AI ScienceVerse
+# System Architecture — AI ScienceVerse
 
-This document explains the technical layout, data flow, and components of the **AI ScienceVerse** platform.
+AI ScienceVerse is built as a **100% static Next.js application** deployed to Vercel's global edge CDN. There is no runtime backend server or external database required.
 
----
-
-## Architecture Diagram (System Flow)
+## High-Level Architecture
 
 ```mermaid
-graph TD
-    %% Frontend Components
-    subgraph Frontend [Next.js Client Application]
-        A[Browser Landing / Portal UI] --> B[Zustand Global Store]
-        B --> C[Student Dashboard]
-        C --> D[Biology Cell 3D Canvas]
-        C --> E[Physics Lab SVG & Recharts]
-        C --> F[CS Algorithms & BST Graph]
-        G[Speech recognition / Web Speech Audio] <--> C
-        H[Floating AI Tutor Panel] <--> B
+flowchart LR
+    Dev[GitHub: rohitvooda/ai-scienceverse-fyp] -->|Push to main| Build[Vercel Build: next build]
+    Build -->|Static HTML/JS/CSS| CDN[Vercel Edge CDN]
+    CDN --> Browser[User Browser]
+
+    subgraph Client Runtime
+        UI[Next.js App Router Pages]
+        Comp[Shared Components]
+        Data[scienceverseData.ts]
+        Store[Zustand Store]
+        LS[(localStorage)]
+        Speech[Web Speech API]
+        WebGL[Three.js / WebGL]
+        Charts[Recharts SVG]
     end
 
-    %% API Gateway & Backend Routing
-    subgraph Backend [FastAPI Application Server]
-        I[Auth Router & JWT Validator]
-        J[Quiz Controller & Scoring Engine]
-        K[Progress & Badge Seeder]
-        L[AI Agent Controller]
-    end
-
-    %% Connect Frontend to Backend REST Client
-    B -- "HTTPS POST/GET (JWT Bearer Token)" --> Backend
-
-    %% External Services
-    subgraph External [AI Models & Storage]
-        M[(Supabase PostgreSQL Database)]
-        N[Gemini API / OpenAI API]
-        O[Local Educational Mock AI Fallback]
-    end
-
-    %% Backend connections to Storage & AI
-    I --> M
-    J --> M
-    K --> M
-    L --> N
-    L --> O
+    Browser --> UI
+    UI --> Comp
+    UI --> Data
+    UI --> Store
+    Store <--> LS
+    Comp --> Speech
+    UI --> WebGL
+    UI --> Charts
 ```
 
----
+## Route Map
 
-## Module Interactions & Control Flows
+| Route | File | Purpose |
+| --- | --- | --- |
+| `/` | `src/app/page.tsx` | Home hub with 3 illustrated subject cards & tool shortcuts |
+| `/cell-explorer` | `src/app/cell-explorer/page.tsx` | Animal & Plant 3D Cell Explorer + comparison table + quiz |
+| `/physics-lab` | `src/app/physics-lab/page.tsx` | Projectile, Pendulum & Free Fall simulator + plots + run log |
+| `/ds-visualizer` | `src/app/ds-visualizer/page.tsx` | Array, Stack, Queue, Linked List & BST visualizer + traversals |
+| `/study-hub` | `src/app/study-hub/page.tsx` | Interactive flashcards, Pomodoro focus timer & formula sheet |
+| `/dashboard` | `src/app/dashboard/page.tsx` | Local XP/level progress, roadmap, weakness notes & quiz log |
 
-### 1. User Session & Gamification Loop
-1. The user logs in via the landing screen. The backend verifies credentials using Bcrypt, generates a JWT token, and returns user details.
-2. The Frontend stores the JWT token in `localStorage` and loads the student stats (XP, level, active streak) in a Zustand state store.
-3. Every page renders a sticky dashboard header. Completing quizzes pushes answers to the FastAPI `/quiz/submit/{course_code}` endpoint, triggers scoring in the engine, updates database models, and gives the user level upgrades or badge achievements.
+## Component Hierarchy
 
-### 2. Biology 3D Rendering & Fallbacks
-- Uses **React Three Fiber (R3F)** to render a 3D cell model on screen.
-- When an organelle is clicked, it highlights and sends details to the explain panel.
-- If the student's browser lacks WebGL capability, a fallback module detects the WebGL rendering context error and serves an interactive 2D SVG vector cell map.
+```mermaid
+flowchart TD
+    Layout[RootLayout] --> Page[Active Route Page]
+    Page --> Header[Header Navigation]
+    Page --> Main[Module Workspace]
+    Page --> Tutor[AITutorPanel Floating Drawer]
 
-### 3. Physics Simulation Loop
-- Physics parameters (gravity, mass, velocity, angles) are bound to sliders.
-- A high-resolution requestAnimationFrame updates trajectories/pendulums.
-- Positions are mapped in real-time onto an SVG canvas to move items smoothly, and concurrently logged in a dataset rendered by a Recharts line graph.
-
-### 4. AI Tutor Pipeline
-- The student asks a question via the tutor panel.
-- The backend checks for environment variables:
-  - If `GEMINI_API_KEY` is present, it calls the Gemini API model.
-  - If `OPENAI_API_KEY` is present, it calls the OpenAI GPT API.
-  - If no keys are present, the system defaults to an offline local mock generator that uses keyword tokenization to provide instant, detailed scientific explanation fallbacks.
-- The response is returned as JSON, displayed on screen, and read aloud by the browser's `SpeechSynthesis` API.
+    Main --> CellCanvas[Cell3DCanvas — Three.js + 2D Fallback]
+    Main --> SimSVG[Physics 2D SVG + Recharts LineChart]
+    Main --> DSSVG[Linear Flex / BST SVG Visualizer]
+    Main --> StudyTools[Flashcards Deck + Focus Timer]
+```

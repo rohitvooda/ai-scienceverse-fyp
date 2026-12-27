@@ -221,7 +221,7 @@ export default function PhysicsLabPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#ffffff] pb-16">
+    <div className="min-h-screen flex flex-col bg-[#f8fafc] pb-16">
       <Header />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-5 md:px-8 py-10 space-y-8">
@@ -243,7 +243,7 @@ export default function PhysicsLabPage() {
               setQuizResult(null);
               setQuizMode(true);
             }}
-            className="px-4 py-2 text-xs font-medium bg-[#111827] hover:bg-[#1f2937] text-white rounded-lg cursor-pointer shrink-0"
+            className="px-4 py-2 text-xs font-medium bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-lg cursor-pointer shrink-0"
           >
             Take Quiz
           </button>
@@ -326,7 +326,7 @@ export default function PhysicsLabPage() {
               <div className="absolute bottom-3 left-3 flex items-center gap-2">
                 <button
                   onClick={() => setIsSimulating(!isSimulating)}
-                  className="px-3.5 py-1.5 bg-[#111827] hover:bg-[#1f2937] text-white text-xs font-medium rounded-lg flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-1.5 bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-medium rounded-lg flex items-center gap-1.5 cursor-pointer"
                 >
                   {isSimulating ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                   {isSimulating ? 'Pause' : 'Run'}
@@ -563,7 +563,7 @@ export default function PhysicsLabPage() {
                 />
                 <button
                   onClick={() => setTutorAnswer(generateExplanation(`${experiment} ${tutorQuestion}`))}
-                  className="w-full py-2 text-xs font-medium bg-[#111827] hover:bg-[#1f2937] text-white rounded-lg cursor-pointer"
+                  className="w-full py-2 text-xs font-medium bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-lg cursor-pointer"
                 >
                   Explain Concept
                 </button>

@@ -186,7 +186,7 @@ export default function CellExplorerPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#ffffff] pb-16">
+    <div className="min-h-screen flex flex-col bg-[#f8fafc] pb-16">
       <Header />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-5 md:px-8 py-10 space-y-10">
@@ -226,7 +226,7 @@ export default function CellExplorerPage() {
                 setQuizResult(null);
                 setQuizMode(true);
               }}
-              className="px-4 py-2 text-xs font-medium bg-[#111827] hover:bg-[#1f2937] text-white rounded-lg cursor-pointer"
+              className="px-4 py-2 text-xs font-medium bg-[#15803d] hover:bg-[#166534] text-white rounded-lg cursor-pointer"
             >
               Take Quiz
             </button>
@@ -318,7 +318,7 @@ export default function CellExplorerPage() {
                           )
                         )
                       }
-                      className="flex-1 py-2 px-3 text-xs font-medium bg-[#111827] hover:bg-[#1f2937] text-white rounded-lg cursor-pointer"
+                      className="flex-1 py-2 px-3 text-xs font-medium bg-[#15803d] hover:bg-[#166534] text-white rounded-lg cursor-pointer"
                     >
                       Plain-Language Explanation
                     </button>

@@ -2,11 +2,12 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #ffffff;
-  --surface: #f4f5f7;
-  --ink: #111827;
-  --ink-muted: #4b5563;
-  --border: #e5e7eb;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --border: #e2e8f0;
   --bio: #15803d;
   --phys: #2563eb;
   --cs: #c2410c;
@@ -21,6 +22,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Unified display typography */
 .font-serif-display {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 700;
@@ -31,34 +33,44 @@ body {
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Clean card surface */
+/* Clean elevated card surface on subtle #f8fafc canvas */
 .sheet {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .sheet-subtle {
-  background-color: #f4f5f7;
-  border: 1px solid #e5e7eb;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 10px;
 }
 
 .rule-b {
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .rule-t {
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #e2e8f0;
 }
 
-/* Simple range slider */
+/* Accessible focus ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Clean range slider */
 input[type="range"].lab-slider {
   -webkit-appearance: none;
   appearance: none;
   height: 6px;
   border-radius: 9999px;
-  background: #e5e7eb;
+  background: #e2e8f0;
   outline: none;
 }
 
@@ -69,9 +81,14 @@ input[type="range"].lab-slider::-webkit-slider-thumb {
   height: 18px;
   border-radius: 9999px;
   background: #2563eb;
-  border: 2px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(17, 24, 39, 0.25);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
   cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
 }
 
 input[type="range"].lab-slider::-moz-range-thumb {
@@ -79,8 +96,8 @@ input[type="range"].lab-slider::-moz-range-thumb {
   height: 18px;
   border-radius: 9999px;
   background: #2563eb;
-  border: 2px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(17, 24, 39, 0.25);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
   cursor: pointer;
 }
 
@@ -90,10 +107,14 @@ input[type="range"].lab-slider::-moz-range-thumb {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f9fafb;
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d1d5db;
+  background: #cbd5e1;
   border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }

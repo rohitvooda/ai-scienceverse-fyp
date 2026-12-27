@@ -53,7 +53,7 @@ export default function DashboardPage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#ffffff] pb-16">
+    <div className="min-h-screen flex flex-col bg-[#f8fafc] pb-16">
       <Header />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-5 md:px-8 py-10 space-y-10">

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
@@ -21,18 +21,26 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#f8fafc]">
       <Header />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-5 md:px-8 py-10 md:py-14 space-y-12">
         {/* Clean, focused intro */}
-        <section className="max-w-2xl space-y-3">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
-            Learn Science by Doing.
-          </h1>
-          <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
-            Pick a lab below to explore a 3D cell, run physics simulations, or step through data structures. No sign-up needed.
-          </p>
+        <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="max-w-2xl space-y-2.5">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+              Learn Science by Doing.
+            </h1>
+            <p className="text-base text-slate-600 leading-relaxed">
+              Choose an interactive lab to explore a 3D cell, simulate motion, or visualize data structures — directly in your browser.
+            </p>
+          </div>
+          <Link
+            href="/study-hub"
+            className="text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-400 px-4 py-2 rounded-xl shadow-xs shrink-0 self-start sm:self-auto transition-colors"
+          >
+            Flashcards &amp; Timer →
+          </Link>
         </section>
 
         {/* 3 Clear Visual Subject Cards */}
@@ -167,7 +175,7 @@ export default function HomePage() {
         <section className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
           <Link
             href="/study-hub"
-            className="flex items-center justify-between gap-4 p-5 rounded-xl bg-gray-50 border border-gray-200 hover:border-gray-400 transition-colors"
+            className="flex items-center justify-between gap-4 p-5 rounded-xl bg-white border border-gray-200 hover:border-gray-400 shadow-xs transition-colors"
           >
             <div className="flex items-center gap-4">
               <div className="w-11 h-11 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-gray-800 shrink-0">
@@ -183,7 +191,7 @@ export default function HomePage() {
 
           <Link
             href="/dashboard"
-            className="flex items-center justify-between gap-4 p-5 rounded-xl bg-gray-50 border border-gray-200 hover:border-gray-400 transition-colors"
+            className="flex items-center justify-between gap-4 p-5 rounded-xl bg-white border border-gray-200 hover:border-gray-400 shadow-xs transition-colors"
           >
             <div className="flex items-center gap-4">
               <div className="w-11 h-11 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-gray-800 shrink-0">
