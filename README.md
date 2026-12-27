@@ -1,113 +1,86 @@
-# AI ScienceVerse - Immersive STEM Learning Platform
+# AI ScienceVerse — Final Year Project
 
-**AI ScienceVerse** is a production-ready, interactive learning platform that makes STEM subjects visual, practical, and highly engaging. This application satisfies all technical and functional requirements for the **AI Model Development Contest 2026**.
+**AI ScienceVerse** is a standalone, interactive STEM learning platform built for my Final Year Project. It runs directly in the browser with no login or backend server required — featuring a clean minimal academic interface, interactive 3D and 2D laboratories, a built-in AI study tutor, quizzes, and local progress tracking.
 
 ---
 
-## Key Features
+## Features
 
-1. **Biology Cell Explorer (Module 1)**:
-   - Interactive 3D Eukaryotic Cell (Nucleus, Mitochondria, Ribosomes, Cell Membrane, Golgi, ER) using React Three Fiber.
-   - Mouse Orbit controls (rotate, zoom, pan) and click interaction.
-   - "Explain like I'm 10" AI simplification.
-   - Browser Text-to-Speech (TTS) reading out loud.
-   - WebGL detection with an interactive 2D SVG vector fallback.
-   - 5-question MCQ quiz with XP/Level upgrades.
+1. **Direct Access (No Sign-Up / Login)**
+   - Opens directly into the interactive overview and labs with zero authentication barrier.
+   - Progress (XP, level, unlocked badges, and quiz history) is stored locally in the browser using `localStorage`, with a **Reset Demo** button on the dashboard for live presentations.
 
-2. **Physics Lab (Module 2)**:
-   - Simulators for Projectile Motion, Pendulum Oscillation, and Free Fall.
-   - Real-time parameter sliders (Initial Velocity, Mass, Launch Angle, Gravity).
-   - Real-time Recharts line graph tracking Altitude, Distance, and speed.
-   - Integrated AI tutor explaining results based on variable shifts.
-   - Dedicated quiz testing mechanics concepts.
+2. **Biology Cell Explorer (`/cell-explorer`)**
+   - Interactive 3D eukaryotic cell built with Three.js / React Three Fiber (plus a 2D interactive fallback when WebGL is unavailable).
+   - Clickable organelles: Nucleus, Mitochondria, Ribosomes, Cell Membrane, Golgi Apparatus, and Endoplasmic Reticulum.
+   - Simplified *"Explain Like I'm 10"* study mode, Web Speech Text-to-Speech narration, and a 5-question MCQ quiz with instant review explanations.
 
-3. **CS Algorithms Visualizer (Module 3)**:
-   - Live animations for Arrays, Stacks, Queues, Linked Lists, and Binary Search Trees.
-   - Interactive operations: Insert, Delete, Search.
-   - Binary Search Tree step-by-step path highlighting and traversal comparisons.
-   - Operations log and AI analysis.
-   - Module quiz on data structures.
+3. **Physics Lab Simulator (`/physics-lab`)**
+   - Interactive simulators for **Projectile Motion**, **Simple Pendulum**, and **Free Fall**.
+   - Real-time parameter controls (velocity / length scale, mass, launch angle, and gravity presets for Earth, Moon, and Jupiter).
+   - Live Recharts kinematics plot tracking altitude, velocity, and distance over time, plus contextual tutor notes and a module quiz.
 
-4. **Personalized AI Engine**:
-   - Generative study schedules based on student levels and strengths.
-   - Weakness detection reports scanning failed quiz attempts to build custom study flashcards.
-   - Speech-To-Text voice capture for asking the AI Tutor questions.
+4. **Data Structures & Algorithms Visualizer (`/ds-visualizer`)**
+   - Step-by-step animated operations (Insert, Delete/Clear, Search) for **Arrays**, **Stacks (LIFO)**, **Queues (FIFO)**, **Linked Lists**, and **Binary Search Trees (BST)**.
+   - Built-in time complexity breakdowns and a 5-question CS quiz.
 
-5. **Gamification & Telemetry**:
-   - XP system, Level thresholds, streak counters, and automatic database seeders.
-   - Collectible badges: *Biology Genius*, *Physics Master*, *Code Architect*, *Science Explorer*.
+5. **Learning Dashboard & AI Study Tutor (`/dashboard`)**
+   - Personalized study roadmap, automated weakness detection and revision flashcards based on actual quiz attempts, badge showcase, and quiz history table.
+   - Floating **AI Study Tutor** drawer accessible from every page with Text-to-Speech output and browser Speech-to-Text voice input.
 
 ---
 
 ## Tech Stack
 
-- **Frontend**: Next.js 15 (App Router), TypeScript, Tailwind CSS, Zustand, Recharts, Three.js (React Three Fiber & Drei), Lucide icons.
-- **Backend**: FastAPI (Python), SQLAlchemy ORM, SQLite (Dev) / Supabase PostgreSQL (Prod), JWT Auth, Bcrypt.
-- **AI Integration**: OpenAI GPT / Gemini API HTTP client wrappers with offline tokenization educational response fallbacks.
+- **Framework:** Next.js 16 (App Router, Static Export via `output: "export"`)
+- **Language & Styling:** TypeScript, Tailwind CSS v4
+- **State & Storage:** Zustand + Browser `localStorage`
+- **Visualizations:** Three.js (`@react-three/fiber`, `@react-three/drei`), Recharts, Lucide Icons
+- **Hosting:** Vercel (Static CDN deployment)
 
 ---
 
 ## Project Structure
 
-```
-internship project/
-├── backend/
+```text
+ai-scienceverse-fyp/
+├── src/
 │   ├── app/
-│   │   ├── routes/          # Auth, progress, AI, quiz endpoints
-│   │   ├── services/        # Gemini/OpenAI API wrappers
-│   │   ├── models.py        # Database models
-│   │   ├── database.py      # SQLAlchemy connection
-│   │   ├── schemas.py       # Pydantic schemas
-│   │   └── main.py          # FastAPI server entrance
-│   ├── requirements.txt     # Python packages
-│   └── scienceverse.db      # Development SQLite Database
-├── frontend/
-│   ├── src/
-│   │   ├── app/             # Next.js pages (cell-explorer, physics-lab, etc.)
-│   │   ├── components/      # Header, AITutorPanel, Cell3DCanvas
-│   │   └── store/           # Zustand state store
-│   ├── package.json         # Node.js configurations
-│   └── tsconfig.json        # TypeScript settings
-└── deliverables/            # Contest files (schemas, API, demo, guides)
+│   │   ├── cell-explorer/     # Module 1: 3D Biology Cell Explorer
+│   │   ├── physics-lab/       # Module 2: Physics Lab Simulator
+│   │   ├── ds-visualizer/     # Module 3: Data Structures & Algorithms Visualizer
+│   │   ├── dashboard/         # Progress dashboard, roadmap & badges
+│   │   ├── globals.css        # Clean minimal academic light theme
+│   │   ├── layout.tsx         # Root metadata & layout
+│   │   └── page.tsx           # Direct platform overview
+│   ├── components/
+│   │   ├── AITutorPanel.tsx   # Floating AI Study Tutor with TTS/STT
+│   │   ├── Cell3DCanvas.tsx   # Three.js cell model + 2D fallback
+│   │   └── Header.tsx         # Sticky navigation & progress indicator
+│   ├── lib/
+│   │   └── scienceverseData.ts # Quiz bank, badges & client-side AI engine
+│   └── store/
+│       └── useStore.ts        # Zustand store persisted to localStorage
+├── deliverables/              # Supporting project documentation
+├── next.config.ts             # Static export config for Vercel
+└── package.json
 ```
 
 ---
 
-## Quick Start (Local Development)
+## Run Locally
 
-### 1. Run Backend Server
-Ensure Python is installed, navigate to the `backend` folder, and execute:
 ```bash
-# Create virtual environment
-python -m venv venv
-# Activate virtual environment (Windows)
-.\venv\Scripts\activate
-# Install requirements
-pip install -r requirements.txt
-# Run server
-uvicorn app.main:app --reload
-```
-The server will run on `http://127.0.0.1:8000`. API docs can be viewed at `http://127.0.0.1:8000/docs`.
-
-### 2. Run Frontend Client
-Navigate to the `frontend` directory, install dependencies, and run development mode:
-```bash
-# Install packages
 npm install
-# Run Next.js dev server
 npm run dev
 ```
-Open `http://localhost:3000` to interact with the platform.
 
----
+Open `http://localhost:3000`.
 
-## Contest Deliverables (Deliverables Folder)
+### Static Production Build
 
-All contest requirements have been compiled into detailed guides inside the `deliverables` directory:
-- [Database Schema](file:///c:/Users/vooda/Desktop/internship%20project/deliverables/database_schema.md): Table formats, relations, and ER diagram.
-- [API Documentation](file:///c:/Users/vooda/Desktop/internship%20project/deliverables/api_documentation.md): REST endpoint structures and JSON templates.
-- [Architecture Diagram](file:///c:/Users/vooda/Desktop/internship%20project/deliverables/architecture_diagram.md): Pipeline workflow and components map.
-- [Deployment Guide](file:///c:/Users/vooda/Desktop/internship%20project/deliverables/deployment_guide.md): Steps for Vercel, Render, and Supabase.
-- [Demo Showcase Script](file:///c:/Users/vooda/Desktop/internship%20project/deliverables/demo_script.md): Narrative template for showcasing to judges.
-- [Pitch Deck Slide Outline](file:///c:/Users/vooda/Desktop/internship%20project/deliverables/ppt_outline.md): PowerPoint presentation outline.
-- [Judges Guide](file:///c:/Users/vooda/Desktop/internship%20project/deliverables/judges_guide.md): Highlights of technical strengths.
+```bash
+npm run build
+```
+
+Static assets are generated in `out/` and deployed automatically on Vercel.
