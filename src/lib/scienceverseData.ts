@@ -357,6 +357,35 @@ The ER is a folded membrane network connecting directly to the nuclear envelope.
 - Simple analogy: A factory conveyor belt moving freshly built parts directly toward the shipping hub.`;
   }
 
+  if (combined.includes('cell wall') || combined.includes('wall')) {
+    return `Cell Wall: Rigid Outer Frame (Plant Cells)
+
+The cell wall sits outside the plasma membrane in plant, fungal, and many bacterial cells.
+
+- Key role: Made primarily of cellulose in plants, it prevents bursting under water pressure and gives stems upright strength.
+- Simple analogy: Like the wooden frame around a greenhouse holding the soft glass panels in place.
+- Note: Animal cells do not have a cell wall.`;
+  }
+
+  if (combined.includes('chloroplast')) {
+    return `Chloroplast: Solar Sugar Factory (Plant Cells)
+
+Chloroplasts absorb sunlight using chlorophyll pigment to drive photosynthesis.
+
+- Key role: Converts carbon dioxide, water, and light energy into glucose and oxygen (6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂).
+- Simple analogy: Tiny solar panels that turn daylight into stored food.
+- Cool fact: Like mitochondria, chloroplasts contain their own circular DNA.`;
+  }
+
+  if (combined.includes('vacuole')) {
+    return `Central Vacuole: Storage & Turgor Reservoir
+
+In mature plant cells, a single central vacuole can occupy up to 80–90% of internal volume.
+
+- Key role: Stores water, dissolved ions, and pigments while maintaining turgor pressure that keeps leaves crisp.
+- Simple analogy: A pressurized water balloon pushing gently against the inside of a box.`;
+  }
+
   // Physics
   if (combined.includes('projectile') || (combined.includes('angle') && combined.includes('range'))) {
     return `Physics Insight: Launch Angles & Horizontal Range
@@ -581,3 +610,194 @@ export function generateWeaknessReport(attempts: QuizAttempt[]) {
     suggested_focus: suggestedFocus,
   };
 }
+
+export interface Flashcard {
+  id: string;
+  subject: 'Biology' | 'Physics' | 'Computer Science';
+  front: string;
+  back: string;
+  hint: string;
+}
+
+export const FLASHCARDS: Flashcard[] = [
+  {
+    id: 'bio-1',
+    subject: 'Biology',
+    front: 'What is the primary chemical energy currency produced by mitochondria?',
+    back: 'ATP (Adenosine Triphosphate), generated through cellular respiration using glucose and oxygen.',
+    hint: 'Three-letter acronym',
+  },
+  {
+    id: 'bio-2',
+    subject: 'Biology',
+    front: 'How do Rough ER and Smooth ER differ structurally and functionally?',
+    back: 'Rough ER carries ribosomes on its surface and aids protein synthesis; Smooth ER lacks ribosomes and synthesizes lipids while detoxifying chemicals.',
+    hint: 'Think about surface texture',
+  },
+  {
+    id: 'bio-3',
+    subject: 'Biology',
+    front: 'Which three structures are found in plant cells but absent in typical animal cells?',
+    back: 'Cell wall (rigid cellulose support), chloroplasts (photosynthesis), and a large central vacuole (turgor pressure and storage).',
+    hint: 'Rigidity, light energy, and water storage',
+  },
+  {
+    id: 'bio-4',
+    subject: 'Biology',
+    front: 'What is the role of the Golgi apparatus?',
+    back: 'Modifies, sorts, labels, and packages proteins and lipids into vesicles for intracellular or extracellular delivery.',
+    hint: 'Cellular shipping hub',
+  },
+  {
+    id: 'phys-1',
+    subject: 'Physics',
+    front: 'At what angle does a projectile achieve maximum horizontal range on level ground (ignoring drag)?',
+    back: '45 degrees, because sin(2θ) reaches its maximum value of 1 when 2θ = 90°.',
+    hint: 'Halfway between horizontal and vertical',
+  },
+  {
+    id: 'phys-2',
+    subject: 'Physics',
+    front: 'Write the small-angle period equation for a simple pendulum.',
+    back: 'T = 2π√(L / g). The period depends on string length (L) and gravity (g), not on the bob mass.',
+    hint: 'Mass cancels out',
+  },
+  {
+    id: 'phys-3',
+    subject: 'Physics',
+    front: 'How long does an object take to fall height h from rest in a vacuum?',
+    back: 't = √(2h / g). On Earth (g ≈ 9.8 m/s²), falling 100 m takes about 4.52 seconds.',
+    hint: 'Derived from h = ½gt²',
+  },
+  {
+    id: 'phys-4',
+    subject: 'Physics',
+    front: 'Why do a bowling ball and a feather fall at the same rate in a vacuum chamber?',
+    back: 'Gravitational force scales with mass, and inertia scales identically with mass, so acceleration a = F/m = g is constant for all objects.',
+    hint: 'Newton’s second law',
+  },
+  {
+    id: 'cs-1',
+    subject: 'Computer Science',
+    front: 'Contrast Stack and Queue access order.',
+    back: 'Stack is LIFO (Last In, First Out: push/pop at top). Queue is FIFO (First In, First Out: enqueue at rear, dequeue at front).',
+    hint: 'Plates vs. waiting line',
+  },
+  {
+    id: 'cs-2',
+    subject: 'Computer Science',
+    front: 'What order does an In-Order traversal of a Binary Search Tree produce?',
+    back: 'Strictly sorted ascending order (Left → Node → Right).',
+    hint: 'Visits smaller keys before parent',
+  },
+  {
+    id: 'cs-3',
+    subject: 'Computer Science',
+    front: 'When does BST search degrade from O(log N) to O(N)?',
+    back: 'When keys are inserted in sorted or nearly sorted order, creating a skewed tree that behaves like a linked list.',
+    hint: 'Unbalanced shape',
+  },
+  {
+    id: 'cs-4',
+    subject: 'Computer Science',
+    front: 'Why is inserting at the head of a singly linked list O(1) while an array takes O(N)?',
+    back: 'A linked list only rewires one pointer to the new head; an array must shift every existing element one slot to the right.',
+    hint: 'Contiguous memory vs. pointers',
+  },
+];
+
+export interface FormulaEntry {
+  subject: 'Physics' | 'Computer Science' | 'Biology';
+  name: string;
+  expression: string;
+  notes: string;
+}
+
+export const FORMULA_SHEET: FormulaEntry[] = [
+  {
+    subject: 'Physics',
+    name: 'Projectile Range (level ground)',
+    expression: 'R = (v₀² · sin 2θ) / g',
+    notes: 'Maximum at θ = 45° assuming negligible air resistance.',
+  },
+  {
+    subject: 'Physics',
+    name: 'Maximum Projectile Height',
+    expression: 'H = (v₀² · sin²θ) / (2g)',
+    notes: 'Occurs when vertical velocity vy reaches 0 m/s.',
+  },
+  {
+    subject: 'Physics',
+    name: 'Projectile Time of Flight',
+    expression: 'T = (2v₀ · sin θ) / g',
+    notes: 'Total airborne duration from launch to landing height.',
+  },
+  {
+    subject: 'Physics',
+    name: 'Simple Pendulum Period',
+    expression: 'T = 2π · √(L / g)',
+    notes: 'Small-angle approximation; independent of bob mass.',
+  },
+  {
+    subject: 'Physics',
+    name: 'Free Fall Displacement',
+    expression: 'h(t) = h₀ − ½gt²',
+    notes: 'Impact speed v = √(2gh₀); on Earth g ≈ 9.81 m/s².',
+  },
+  {
+    subject: 'Biology',
+    name: 'Cellular Respiration Summary',
+    expression: 'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP',
+    notes: 'Occurs primarily across mitochondrial membranes.',
+  },
+  {
+    subject: 'Biology',
+    name: 'Photosynthesis Summary (Plants)',
+    expression: '6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂',
+    notes: 'Driven by chlorophyll inside plant chloroplasts.',
+  },
+  {
+    subject: 'Computer Science',
+    name: 'Balanced BST Height Bound',
+    expression: 'h = ⌊log₂ N⌋',
+    notes: 'Limits search, insert, and delete to O(log N) steps.',
+  },
+];
+
+export interface ComplexityRow {
+  structure: string;
+  key: 'array' | 'stack' | 'queue' | 'linkedlist' | 'bst';
+  access: string;
+  search: string;
+  insert: string;
+  delete: string;
+  space: string;
+}
+
+export const COMPLEXITY_TABLE: ComplexityRow[] = [
+  { structure: 'Array', key: 'array', access: 'O(1)', search: 'O(N)', insert: 'O(N)*', delete: 'O(N)*', space: 'O(N)' },
+  { structure: 'Stack (LIFO)', key: 'stack', access: 'O(N)', search: 'O(N)', insert: 'O(1)', delete: 'O(1)', space: 'O(N)' },
+  { structure: 'Queue (FIFO)', key: 'queue', access: 'O(N)', search: 'O(N)', insert: 'O(1)', delete: 'O(1)', space: 'O(N)' },
+  { structure: 'Linked List', key: 'linkedlist', access: 'O(N)', search: 'O(N)', insert: 'O(1) head', delete: 'O(1) head', space: 'O(N)' },
+  { structure: 'BST (balanced)', key: 'bst', access: 'O(log N)', search: 'O(log N)', insert: 'O(log N)', delete: 'O(log N)', space: 'O(N)' },
+];
+
+export interface OrganelleMatrixRow {
+  organelle: string;
+  animal: string;
+  plant: string;
+  membrane: string;
+  role: string;
+}
+
+export const ORGANELLE_MATRIX: OrganelleMatrixRow[] = [
+  { organelle: 'Nucleus', animal: 'Yes', plant: 'Yes', membrane: 'Double', role: 'DNA storage & regulation' },
+  { organelle: 'Mitochondria', animal: 'Yes', plant: 'Yes', membrane: 'Double', role: 'ATP synthesis (respiration)' },
+  { organelle: 'Ribosomes', animal: 'Yes', plant: 'Yes', membrane: 'None', role: 'Protein translation' },
+  { organelle: 'Cell Membrane', animal: 'Yes', plant: 'Yes', membrane: 'Single bilayer', role: 'Selective transport boundary' },
+  { organelle: 'Golgi Apparatus', animal: 'Yes', plant: 'Yes', membrane: 'Single', role: 'Protein packaging & routing' },
+  { organelle: 'Endoplasmic Reticulum', animal: 'Yes', plant: 'Yes', membrane: 'Single', role: 'Protein folding & lipid synthesis' },
+  { organelle: 'Cell Wall', animal: 'No', plant: 'Yes', membrane: 'Cellulose layer', role: 'Structural rigidity & protection' },
+  { organelle: 'Chloroplast', animal: 'No', plant: 'Yes', membrane: 'Double', role: 'Photosynthesis (light → glucose)' },
+  { organelle: 'Central Vacuole', animal: 'Small', plant: 'Large', membrane: 'Single', role: 'Water balance & turgor pressure' },
+];

@@ -4,13 +4,16 @@ import React, { useState, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Center } from '@react-three/drei';
 
+export type CellType = 'animal' | 'plant';
+
 interface Cell3DCanvasProps {
+  cellType: CellType;
   selectedKey: string;
-  organelles: Array<{ key: string; name: string; color: string }>;
   onSelectOrganelle: (key: string) => void;
 }
 
 export default function Cell3DCanvas({
+  cellType,
   selectedKey,
   onSelectOrganelle,
 }: Cell3DCanvasProps) {
@@ -32,31 +35,65 @@ export default function Cell3DCanvas({
   if (!hasWebGL) {
     return (
       <InteractiveCellFallback
+        cellType={cellType}
         selectedKey={selectedKey}
         onSelect={onSelectOrganelle}
       />
     );
   }
 
+  const isPlant = cellType === 'plant';
+
   return (
-    <div className="w-full h-full relative bg-gradient-to-b from-slate-50 to-slate-100 min-h-[420px]">
-      <Canvas camera={{ position: [0, 0, 5.4], fov: 55 }}>
-        <ambientLight intensity={0.75} />
+    <div className="w-full h-full relative bg-[#faf9f5] min-h-[430px]">
+      <Canvas camera={{ position: [0, 0, 5.7], fov: 52 }}>
+        <ambientLight intensity={0.8} />
         <directionalLight position={[6, 8, 6]} intensity={0.85} />
-        <pointLight position={[-6, -4, 4]} intensity={0.35} color="#bfdbfe" />
+        <pointLight position={[-6, -4, 4]} intensity={0.35} color="#f5f1e8" />
 
         <Center>
           <group>
+            {/* Plant Cell Wall (Rigid Outer Rectangular Frame) */}
+            {isPlant && (
+              <>
+                <mesh
+                  onClick={() => onSelectOrganelle('cell-wall')}
+                  scale={selectedKey === 'cell-wall' ? 1.02 : 1.0}
+                >
+                  <boxGeometry args={[4.8, 3.8, 3.8]} />
+                  <meshStandardMaterial
+                    color={selectedKey === 'cell-wall' ? '#265947' : '#52796f'}
+                    transparent
+                    opacity={selectedKey === 'cell-wall' ? 0.16 : 0.08}
+                    roughness={0.65}
+                  />
+                </mesh>
+                <mesh onClick={() => onSelectOrganelle('cell-wall')}>
+                  <boxGeometry args={[4.82, 3.82, 3.82]} />
+                  <meshBasicMaterial
+                    color={selectedKey === 'cell-wall' ? '#265947' : '#6b705c'}
+                    wireframe
+                    transparent
+                    opacity={selectedKey === 'cell-wall' ? 0.45 : 0.25}
+                  />
+                </mesh>
+              </>
+            )}
+
             {/* Outer Cell Membrane */}
             <mesh
               onClick={() => onSelectOrganelle('membrane')}
               scale={selectedKey === 'membrane' ? 1.03 : 1.0}
             >
-              <sphereGeometry args={[2.5, 32, 32]} />
+              {isPlant ? (
+                <boxGeometry args={[4.3, 3.35, 3.35]} />
+              ) : (
+                <sphereGeometry args={[2.45, 32, 32]} />
+              )}
               <meshStandardMaterial
-                color={selectedKey === 'membrane' ? '#d97706' : '#64748b'}
+                color={selectedKey === 'membrane' ? '#9c6644' : '#7f8c8d'}
                 transparent
-                opacity={selectedKey === 'membrane' ? 0.2 : 0.1}
+                opacity={selectedKey === 'membrane' ? 0.18 : 0.08}
                 roughness={0.5}
               />
             </mesh>
@@ -64,12 +101,16 @@ export default function Cell3DCanvas({
               onClick={() => onSelectOrganelle('membrane')}
               scale={selectedKey === 'membrane' ? 1.03 : 1.0}
             >
-              <sphereGeometry args={[2.5, 20, 20]} />
+              {isPlant ? (
+                <boxGeometry args={[4.31, 3.36, 3.36]} />
+              ) : (
+                <sphereGeometry args={[2.46, 20, 20]} />
+              )}
               <meshBasicMaterial
-                color={selectedKey === 'membrane' ? '#d97706' : '#94a3b8'}
+                color={selectedKey === 'membrane' ? '#9c6644' : '#94a3b8'}
                 wireframe
                 transparent
-                opacity={selectedKey === 'membrane' ? 0.35 : 0.15}
+                opacity={0.18}
               />
             </mesh>
 
@@ -80,54 +121,87 @@ export default function Cell3DCanvas({
                 onSelectOrganelle('nucleus');
               }}
               scale={selectedKey === 'nucleus' ? 1.12 : 1.0}
-              position={[0, 0, 0]}
+              position={isPlant ? [-1.05, 0.45, 0] : [0, 0, 0]}
             >
-              <sphereGeometry args={[0.8, 32, 32]} />
+              <sphereGeometry args={[isPlant ? 0.68 : 0.78, 32, 32]} />
               <meshStandardMaterial
-                color="#4f46e5"
-                emissive={selectedKey === 'nucleus' ? '#4f46e5' : '#000000'}
+                color="#1b365d"
+                emissive={selectedKey === 'nucleus' ? '#1b365d' : '#000000'}
                 emissiveIntensity={selectedKey === 'nucleus' ? 0.25 : 0}
-                roughness={0.35}
+                roughness={0.4}
               />
             </mesh>
 
-            {/* Mitochondria 1 */}
+            {/* Large Central Vacuole (Plant Only) */}
+            {isPlant && (
+              <mesh
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelectOrganelle('vacuole');
+                }}
+                scale={selectedKey === 'vacuole' ? 1.06 : 1.0}
+                position={[0.75, -0.1, -0.15]}
+              >
+                <sphereGeometry args={[1.05, 24, 24]} />
+                <meshStandardMaterial
+                  color="#4a7c8c"
+                  transparent
+                  opacity={selectedKey === 'vacuole' ? 0.78 : 0.55}
+                  roughness={0.25}
+                />
+              </mesh>
+            )}
+
+            {/* Chloroplasts (Plant Only) */}
+            {isPlant &&
+              [
+                [-1.35, -0.85, 0.75],
+                [1.4, 0.95, 0.6],
+                [0.1, 1.05, -0.8],
+              ].map((pos, idx) => (
+                <mesh
+                  key={idx}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectOrganelle('chloroplast');
+                  }}
+                  scale={selectedKey === 'chloroplast' ? 1.18 : 1.0}
+                  position={pos as [number, number, number]}
+                  rotation={[0.4 * idx, 0.6, 0.3]}
+                >
+                  <capsuleGeometry args={[0.18, 0.38, 8, 14]} />
+                  <meshStandardMaterial color="#2d6a4f" roughness={0.4} />
+                </mesh>
+              ))}
+
+            {/* Mitochondria */}
             <mesh
               onClick={(e) => {
                 e.stopPropagation();
                 onSelectOrganelle('mitochondria');
               }}
               scale={selectedKey === 'mitochondria' ? 1.18 : 1.0}
-              position={[1.4, 0.65, 0.35]}
+              position={isPlant ? [-0.25, -1.0, 0.75] : [1.35, 0.65, 0.35]}
               rotation={[0.5, 0.5, 0.8]}
             >
-              <capsuleGeometry args={[0.22, 0.5, 10, 16]} />
-              <meshStandardMaterial
-                color="#e11d48"
-                emissive={selectedKey === 'mitochondria' ? '#e11d48' : '#000000'}
-                emissiveIntensity={selectedKey === 'mitochondria' ? 0.25 : 0}
-                roughness={0.4}
-              />
+              <capsuleGeometry args={[0.2, 0.45, 10, 16]} />
+              <meshStandardMaterial color="#9c4221" roughness={0.45} />
             </mesh>
 
-            {/* Mitochondria 2 */}
-            <mesh
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelectOrganelle('mitochondria');
-              }}
-              scale={selectedKey === 'mitochondria' ? 1.18 : 1.0}
-              position={[-0.9, -1.25, -0.55]}
-              rotation={[-0.4, 0.9, 0.2]}
-            >
-              <capsuleGeometry args={[0.2, 0.45, 10, 16]} />
-              <meshStandardMaterial
-                color="#e11d48"
-                emissive={selectedKey === 'mitochondria' ? '#e11d48' : '#000000'}
-                emissiveIntensity={selectedKey === 'mitochondria' ? 0.25 : 0}
-                roughness={0.4}
-              />
-            </mesh>
+            {!isPlant && (
+              <mesh
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelectOrganelle('mitochondria');
+                }}
+                scale={selectedKey === 'mitochondria' ? 1.18 : 1.0}
+                position={[-0.95, -1.2, -0.5]}
+                rotation={[-0.4, 0.9, 0.2]}
+              >
+                <capsuleGeometry args={[0.18, 0.4, 10, 16]} />
+                <meshStandardMaterial color="#9c4221" roughness={0.45} />
+              </mesh>
+            )}
 
             {/* Golgi Apparatus */}
             <group
@@ -136,20 +210,16 @@ export default function Cell3DCanvas({
                 onSelectOrganelle('golgi');
               }}
               scale={selectedKey === 'golgi' ? 1.12 : 1.0}
-              position={[-1.25, 0.85, 0.2]}
+              position={isPlant ? [-1.5, 0.95, -0.4] : [-1.25, 0.8, 0.2]}
               rotation={[0.3, -0.5, 0.2]}
             >
               <mesh position={[0, 0, 0]}>
-                <torusGeometry args={[0.4, 0.08, 12, 24, Math.PI]} />
-                <meshStandardMaterial color="#db2777" roughness={0.4} />
+                <torusGeometry args={[0.36, 0.07, 12, 24, Math.PI]} />
+                <meshStandardMaterial color="#7f4f6b" roughness={0.45} />
               </mesh>
-              <mesh position={[0, 0.16, 0]} scale={[0.85, 0.85, 0.85]}>
-                <torusGeometry args={[0.4, 0.08, 12, 24, Math.PI]} />
-                <meshStandardMaterial color="#ec4899" roughness={0.4} />
-              </mesh>
-              <mesh position={[0, 0.32, 0]} scale={[0.7, 0.7, 0.7]}>
-                <torusGeometry args={[0.4, 0.08, 12, 24, Math.PI]} />
-                <meshStandardMaterial color="#f472b6" roughness={0.4} />
+              <mesh position={[0, 0.14, 0]} scale={[0.85, 0.85, 0.85]}>
+                <torusGeometry args={[0.36, 0.07, 12, 24, Math.PI]} />
+                <meshStandardMaterial color="#9e6284" roughness={0.45} />
               </mesh>
             </group>
 
@@ -160,16 +230,11 @@ export default function Cell3DCanvas({
                 onSelectOrganelle('er');
               }}
               scale={selectedKey === 'er' ? 1.1 : 1.0}
-              position={[0.35, -0.55, 0.45]}
+              position={isPlant ? [-0.95, 0.25, 0.1] : [0.35, -0.55, 0.45]}
               rotation={[1.2, 0.3, 0.5]}
             >
-              <torusGeometry args={[1.08, 0.11, 14, 36]} />
-              <meshStandardMaterial
-                color="#059669"
-                emissive={selectedKey === 'er' ? '#059669' : '#000000'}
-                emissiveIntensity={selectedKey === 'er' ? 0.2 : 0}
-                roughness={0.45}
-              />
+              <torusGeometry args={[isPlant ? 0.85 : 1.05, 0.1, 14, 36]} />
+              <meshStandardMaterial color="#4c6b53" roughness={0.5} />
             </mesh>
 
             {/* Ribosomes */}
@@ -179,10 +244,10 @@ export default function Cell3DCanvas({
                 onSelectOrganelle('ribosomes');
               }}
             >
-              {Array.from({ length: 18 }).map((_, i) => {
-                const angle = (i / 18) * Math.PI * 2;
-                const radius = 1.25 + Math.sin(i * 3) * 0.38;
-                const y = Math.cos(i * 2) * 1.1;
+              {Array.from({ length: 16 }).map((_, i) => {
+                const angle = (i / 16) * Math.PI * 2;
+                const radius = 1.2 + Math.sin(i * 3) * 0.35;
+                const y = Math.cos(i * 2) * 0.95;
                 const x = Math.cos(angle) * radius;
                 const z = Math.sin(angle) * radius;
                 return (
@@ -191,8 +256,8 @@ export default function Cell3DCanvas({
                     position={[x, y, z]}
                     scale={selectedKey === 'ribosomes' ? 1.65 : 1.0}
                   >
-                    <sphereGeometry args={[0.055, 12, 12]} />
-                    <meshStandardMaterial color="#0284c7" roughness={0.3} />
+                    <sphereGeometry args={[0.055, 10, 10]} />
+                    <meshStandardMaterial color="#234e70" roughness={0.35} />
                   </mesh>
                 );
               })}
@@ -200,108 +265,84 @@ export default function Cell3DCanvas({
           </group>
         </Center>
 
-        <OrbitControls
-          enableZoom
-          enablePan
-          enableRotate
-          minDistance={2.2}
-          maxDistance={8.5}
-        />
+        <OrbitControls enableZoom enablePan enableRotate minDistance={2.5} maxDistance={9} />
       </Canvas>
 
-      {/* Active Label */}
-      <div className="absolute top-4 left-4 bg-white/95 backdrop-blur px-3 py-1.5 rounded-full border border-slate-200 shadow-xs text-xs flex items-center gap-2 pointer-events-none">
-        <span className="w-2 h-2 rounded-full bg-emerald-500" />
-        <span className="text-slate-500 font-medium">Selected:</span>
-        <span className="font-semibold text-slate-900 uppercase tracking-wide">
-          {selectedKey === 'er' ? 'Endoplasmic Reticulum' : selectedKey}
-        </span>
+      <div className="absolute top-3.5 left-3.5 bg-white/95 border border-[#d8d4ca] px-3 py-1 rounded-sm font-mono-tech text-[11px] flex items-center gap-2 pointer-events-none text-[#18181b]">
+        <span className="text-[#71717a] uppercase">{cellType} cell</span>
+        <span className="text-[#c7c2b6]">/</span>
+        <span className="font-semibold uppercase">{selectedKey.replace('-', ' ')}</span>
       </div>
     </div>
   );
 }
 
 function InteractiveCellFallback({
+  cellType,
   selectedKey,
   onSelect,
 }: {
+  cellType: CellType;
   selectedKey: string;
   onSelect: (key: string) => void;
 }) {
+  const isPlant = cellType === 'plant';
   return (
-    <div className="w-full h-full relative bg-slate-50 flex flex-col items-center justify-center p-6 min-h-[420px]">
-      <h3 className="font-space font-semibold text-xs text-slate-500 mb-6 uppercase tracking-wider text-center">
-        Interactive Cell Diagram (2D Fallback)
-      </h3>
+    <div className="w-full h-full bg-[#faf9f5] flex flex-col items-center justify-center p-6 min-h-[430px]">
+      <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#71717a] mb-5">
+        {isPlant ? 'Plant Cell' : 'Animal Cell'} — 2D Schematic
+      </div>
 
-      <div className="w-[290px] h-[290px] relative flex items-center justify-center">
-        <button
-          onClick={() => onSelect('membrane')}
-          className={`w-[280px] h-[280px] rounded-full border-2 flex items-center justify-center cursor-pointer transition-all ${
-            selectedKey === 'membrane'
-              ? 'border-amber-500 bg-amber-50/70'
-              : 'border-slate-300 bg-white'
+      <div
+        onClick={() => onSelect(isPlant ? 'cell-wall' : 'membrane')}
+        className={`w-[290px] h-[250px] relative flex items-center justify-center cursor-pointer border-2 transition-colors ${
+          isPlant ? 'rounded-md border-[#265947] bg-[#edf3ef]' : 'rounded-full border-[#7f8c8d] bg-white'
+        }`}
+      >
+        <div
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelect('nucleus');
+          }}
+          className={`w-20 h-20 rounded-full flex items-center justify-center text-white text-[11px] font-medium cursor-pointer ${
+            selectedKey === 'nucleus' ? 'bg-[#132744] ring-2 ring-[#1b365d]' : 'bg-[#1b365d]'
           }`}
         >
-          <div
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelect('er');
-            }}
-            className={`w-[180px] h-[180px] rounded-full border-2 border-dashed flex items-center justify-center cursor-pointer transition-all ${
-              selectedKey === 'er'
-                ? 'border-emerald-600 bg-emerald-50/70'
-                : 'border-slate-300'
-            }`}
-          >
-            <div
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelect('nucleus');
-              }}
-              className={`w-[88px] h-[88px] rounded-full flex items-center justify-center cursor-pointer transition-all text-white text-[11px] font-semibold ${
-                selectedKey === 'nucleus'
-                  ? 'bg-indigo-700 scale-105 shadow-md'
-                  : 'bg-indigo-600'
-              }`}
-            >
-              Nucleus
-            </div>
-          </div>
-        </button>
+          Nucleus
+        </div>
 
         <button
-          onClick={() => onSelect('mitochondria')}
-          className={`absolute top-6 right-8 px-2.5 py-1 rounded-full text-[11px] font-medium cursor-pointer border transition-all ${
-            selectedKey === 'mitochondria'
-              ? 'bg-rose-600 text-white border-rose-700 shadow-sm'
-              : 'bg-white text-rose-700 border-rose-200'
-          }`}
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelect('mitochondria');
+          }}
+          className="absolute top-6 right-7 px-2 py-0.5 text-[10px] font-mono-tech bg-white border border-[#9c4221] text-[#9c4221] rounded-sm"
         >
           Mitochondria
         </button>
 
-        <button
-          onClick={() => onSelect('golgi')}
-          className={`absolute bottom-9 left-5 px-2.5 py-1 rounded-full text-[11px] font-medium cursor-pointer border transition-all ${
-            selectedKey === 'golgi'
-              ? 'bg-pink-600 text-white border-pink-700 shadow-sm'
-              : 'bg-white text-pink-700 border-pink-200'
-          }`}
-        >
-          Golgi
-        </button>
-
-        <button
-          onClick={() => onSelect('ribosomes')}
-          className={`absolute bottom-6 right-8 px-2.5 py-1 rounded-full text-[11px] font-medium cursor-pointer border transition-all ${
-            selectedKey === 'ribosomes'
-              ? 'bg-sky-600 text-white border-sky-700 shadow-sm'
-              : 'bg-white text-sky-700 border-sky-200'
-          }`}
-        >
-          Ribosomes
-        </button>
+        {isPlant && (
+          <>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect('chloroplast');
+              }}
+              className="absolute bottom-6 left-6 px-2 py-0.5 text-[10px] font-mono-tech bg-white border border-[#2d6a4f] text-[#2d6a4f] rounded-sm"
+            >
+              Chloroplast
+            </button>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect('vacuole');
+              }}
+              className="absolute bottom-6 right-6 px-2 py-0.5 text-[10px] font-mono-tech bg-white border border-[#4a7c8c] text-[#4a7c8c] rounded-sm"
+            >
+              Vacuole
+            </button>
+          </>
+        )}
       </div>
     </div>
   );

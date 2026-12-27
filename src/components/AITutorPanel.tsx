@@ -3,15 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useStore } from '@/store/useStore';
 import { generateTutorReply } from '@/lib/scienceverseData';
-import {
-  Send,
-  Volume2,
-  VolumeX,
-  Mic,
-  MicOff,
-  X,
-  Sparkles,
-} from 'lucide-react';
+import { Send, Volume2, VolumeX, Mic, MicOff, X, BookOpen } from 'lucide-react';
 
 export default function AITutorPanel() {
   const { currentCourseCode } = useStore();
@@ -20,7 +12,7 @@ export default function AITutorPanel() {
     {
       role: 'assistant',
       content:
-        "Hello! I'm the built-in AI ScienceVerse Tutor. Ask me about cell organelles, projectile motion, pendulum periods, free fall, or data structures — no login required.",
+        'Lab Tutor ready. Ask a direct question about organelles, classical mechanics formulas, or data structure complexity.',
     },
   ]);
   const [input, setInput] = useState('');
@@ -43,8 +35,7 @@ export default function AITutorPanel() {
         recognition.lang = 'en-US';
         recognition.onstart = () => setIsSpeechListening(true);
         recognition.onresult = (event: any) => {
-          const transcript = event.results[0][0].transcript;
-          setInput(transcript);
+          setInput(event.results[0][0].transcript);
         };
         recognition.onerror = () => setIsSpeechListening(false);
         recognition.onend = () => setIsSpeechListening(false);
@@ -80,24 +71,9 @@ export default function AITutorPanel() {
     synthRef.current.speak(utterance);
   };
 
-  const startListening = () => {
-    if (recognitionRef.current) {
-      recognitionRef.current.start();
-    } else {
-      alert('Speech recognition is not supported in this browser. Try Chrome or Edge.');
-    }
-  };
-
-  const stopListening = () => {
-    if (recognitionRef.current) {
-      recognitionRef.current.stop();
-    }
-  };
-
   const handleSend = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!input.trim()) return;
-
     const userMessage = input.trim();
     setInput('');
     const reply = generateTutorReply(userMessage, currentCourseCode);
@@ -110,33 +86,23 @@ export default function AITutorPanel() {
 
   return (
     <>
-      {/* Floating Toggle Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-40 px-4 py-3 rounded-full bg-slate-900 hover:bg-blue-700 text-white shadow-lg shadow-slate-900/20 transition-all flex items-center gap-2 cursor-pointer"
+          className="fixed bottom-5 right-5 z-40 px-4 py-2.5 bg-[#1b365d] hover:bg-[#132744] text-white text-xs font-medium tracking-wide rounded-sm shadow-md flex items-center gap-2 cursor-pointer transition-colors"
         >
-          <Sparkles className="w-4 h-4" />
-          <span className="font-space font-semibold text-sm">AI Study Tutor</span>
+          <BookOpen className="w-3.5 h-3.5" />
+          Lab Tutor
         </button>
       )}
 
-      {/* Drawer */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 w-[380px] max-w-[calc(100vw-32px)] h-[520px] max-h-[calc(100vh-100px)] z-50 bg-white rounded-2xl border border-slate-200 shadow-2xl shadow-slate-900/15 flex flex-col overflow-hidden">
-          {/* Header */}
-          <div className="px-4 py-3.5 bg-slate-900 text-white flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center">
-                <Sparkles className="w-4 h-4 text-white" />
-              </div>
-              <div>
-                <h3 className="font-space font-semibold text-sm leading-tight">
-                  AI Study Tutor
-                </h3>
-                <p className="text-[11px] text-slate-300 capitalize">
-                  {currentCourseCode ? currentCourseCode.replace('-', ' ') : 'General STEM'}
-                </p>
+        <div className="fixed bottom-5 right-5 w-[370px] max-w-[calc(100vw-32px)] h-[490px] max-h-[calc(100vh-96px)] z-50 bg-white border border-[#c7c2b6] rounded-sm shadow-xl flex flex-col overflow-hidden">
+          <div className="px-4 py-3 bg-[#1b365d] text-white flex items-center justify-between">
+            <div>
+              <div className="font-serif-display text-base leading-tight">Lab Tutor</div>
+              <div className="font-mono-tech text-[10px] uppercase tracking-wider text-slate-300 mt-0.5">
+                {currentCourseCode ? currentCourseCode.replace('-', ' ') : 'General Reference'}
               </div>
             </div>
             <button
@@ -144,44 +110,43 @@ export default function AITutorPanel() {
                 stopSpeaking();
                 setIsOpen(false);
               }}
-              className="p-1.5 rounded-lg hover:bg-white/15 text-slate-200 transition-colors cursor-pointer"
-              aria-label="Close AI Tutor"
+              className="p-1 text-slate-200 hover:text-white cursor-pointer"
+              aria-label="Close Lab Tutor"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#f6f4ef]">
             {messages.map((m, idx) => (
               <div
                 key={idx}
-                className={`flex flex-col max-w-[88%] ${
+                className={`flex flex-col max-w-[90%] ${
                   m.role === 'user' ? 'ml-auto items-end' : 'mr-auto items-start'
                 }`}
               >
                 <div
-                  className={`px-3.5 py-2.5 rounded-2xl text-[13px] leading-relaxed whitespace-pre-line ${
+                  className={`px-3 py-2 text-[13px] leading-relaxed whitespace-pre-line rounded-sm border ${
                     m.role === 'user'
-                      ? 'bg-slate-900 text-white rounded-br-sm'
-                      : 'bg-white text-slate-800 border border-slate-200 rounded-bl-sm shadow-xs'
+                      ? 'bg-[#1b365d] text-white border-[#1b365d]'
+                      : 'bg-white text-[#18181b] border-[#d8d4ca]'
                   }`}
                 >
                   {m.content}
                 </div>
                 {m.role === 'assistant' && (
-                  <div className="flex items-center gap-2 mt-1 px-1">
+                  <div className="flex items-center gap-3 mt-1 px-0.5">
                     <button
                       onClick={() => speakText(m.content)}
-                      className="text-[11px] text-slate-500 hover:text-blue-700 flex items-center gap-1 cursor-pointer"
+                      className="font-mono-tech text-[10px] text-[#71717a] hover:text-[#1b365d] flex items-center gap-1 cursor-pointer"
                     >
                       <Volume2 className="w-3 h-3" />
-                      Read
+                      Read aloud
                     </button>
                     {isReading && (
                       <button
                         onClick={stopSpeaking}
-                        className="text-[11px] text-rose-600 hover:text-rose-700 flex items-center gap-1 cursor-pointer"
+                        className="font-mono-tech text-[10px] text-[#9c4221] flex items-center gap-1 cursor-pointer"
                       >
                         <VolumeX className="w-3 h-3" />
                         Stop
@@ -194,42 +159,42 @@ export default function AITutorPanel() {
             <div ref={chatEndRef} />
           </div>
 
-          {/* Input */}
           <form
             onSubmit={handleSend}
-            className="p-3 bg-white border-t border-slate-200 flex items-center gap-2"
+            className="p-2.5 bg-white border-t border-[#d8d4ca] flex items-center gap-2"
           >
-            {isSpeechListening ? (
-              <button
-                type="button"
-                onClick={stopListening}
-                className="p-2.5 rounded-xl bg-rose-600 text-white animate-pulse cursor-pointer"
-                title="Stop listening"
-              >
-                <MicOff className="w-4 h-4" />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={startListening}
-                className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
-                title="Speak question"
-              >
-                <Mic className="w-4 h-4" />
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => {
+                if (isSpeechListening) {
+                  recognitionRef.current?.stop();
+                } else if (recognitionRef.current) {
+                  recognitionRef.current.start();
+                } else {
+                  alert('Speech recognition requires Chrome or Edge.');
+                }
+              }}
+              className={`p-2 rounded-sm border cursor-pointer ${
+                isSpeechListening
+                  ? 'bg-[#9c4221] text-white border-[#9c4221]'
+                  : 'bg-[#f6f4ef] text-[#4a4a50] border-[#d8d4ca] hover:border-[#1b365d]'
+              }`}
+              title="Voice input"
+            >
+              {isSpeechListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+            </button>
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder={isSpeechListening ? 'Listening...' : 'Ask a STEM question...'}
-              className="flex-1 px-3 py-2 rounded-xl text-sm bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+              placeholder={isSpeechListening ? 'Listening...' : 'Ask a question...'}
+              className="flex-1 px-3 py-2 text-xs bg-[#faf9f5] border border-[#d8d4ca] rounded-sm text-[#18181b] placeholder-[#8c8c94] focus:outline-none focus:border-[#1b365d]"
               disabled={isSpeechListening}
             />
             <button
               type="submit"
-              className="p-2.5 rounded-xl bg-slate-900 hover:bg-blue-700 text-white transition-colors cursor-pointer"
-              aria-label="Send message"
+              className="p-2 bg-[#1b365d] hover:bg-[#132744] text-white rounded-sm cursor-pointer"
+              aria-label="Send"
             >
               <Send className="w-4 h-4" />
             </button>

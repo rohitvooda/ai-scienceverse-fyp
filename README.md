@@ -1,86 +1,92 @@
-# AI ScienceVerse — Final Year Project
+# AI ScienceVerse
 
-**AI ScienceVerse** is a standalone, interactive STEM learning platform built for my Final Year Project. It runs directly in the browser with no login or backend server required — featuring a clean minimal academic interface, interactive 3D and 2D laboratories, a built-in AI study tutor, quizzes, and local progress tracking.
+An interactive, browser-based STEM learning notebook built as a Final Year Project. It combines a 3D eukaryotic cell viewer, classical mechanics simulations, animated data structure visualizers, study flashcards, a reference equation sheet, and local progress tracking — deployed as a static Next.js site with no login or backend server required.
+
+**Live Demo:** https://ai-scienceverse-fyp.vercel.app
 
 ---
 
-## Features
+## Modules & Features
 
-1. **Direct Access (No Sign-Up / Login)**
-   - Opens directly into the interactive overview and labs with zero authentication barrier.
-   - Progress (XP, level, unlocked badges, and quiz history) is stored locally in the browser using `localStorage`, with a **Reset Demo** button on the dashboard for live presentations.
+### 01 · Biology Cell Explorer (`/cell-explorer`)
+- Interactive **Animal Cell** and **Plant Cell** toggle rendered with Three.js / React Three Fiber (with a 2D schematic fallback when WebGL is unavailable).
+- Clickable organelles including Nucleus, Mitochondria, Ribosomes, Cell Membrane, Golgi Apparatus, Endoplasmic Reticulum, plus Plant-specific Cell Wall, Chloroplasts, and Central Vacuole.
+- Plain-language explanations, browser Text-to-Speech narration, an **Animal vs. Plant comparison matrix**, and a 5-question quiz.
 
-2. **Biology Cell Explorer (`/cell-explorer`)**
-   - Interactive 3D eukaryotic cell built with Three.js / React Three Fiber (plus a 2D interactive fallback when WebGL is unavailable).
-   - Clickable organelles: Nucleus, Mitochondria, Ribosomes, Cell Membrane, Golgi Apparatus, and Endoplasmic Reticulum.
-   - Simplified *"Explain Like I'm 10"* study mode, Web Speech Text-to-Speech narration, and a 5-question MCQ quiz with instant review explanations.
+### 02 · Classical Mechanics Physics Lab (`/physics-lab`)
+- Simulations for **Projectile Motion**, **Simple Pendulum**, and **Free Fall (100 m)**.
+- Live symbolic and numeric equation readouts updating as you adjust velocity/length, mass, angle, and gravity (with Earth, Moon, and Jupiter presets).
+- Real-time kinematics time-series plot (altitude, velocity, distance) using Recharts, plus a **Record Run** table to compare multiple snapshots side by side and a module quiz.
 
-3. **Physics Lab Simulator (`/physics-lab`)**
-   - Interactive simulators for **Projectile Motion**, **Simple Pendulum**, and **Free Fall**.
-   - Real-time parameter controls (velocity / length scale, mass, launch angle, and gravity presets for Earth, Moon, and Jupiter).
-   - Live Recharts kinematics plot tracking altitude, velocity, and distance over time, plus contextual tutor notes and a module quiz.
+### 03 · Data Structures & Algorithms Visualizer (`/ds-visualizer`)
+- Animated Insert, Delete/Clear, and Search operations for **Arrays**, **Stacks (LIFO)**, **Queues (FIFO)**, **Linked Lists**, and **Binary Search Trees (BST)**.
+- BST **In-Order**, **Pre-Order**, and **Post-Order** animated traversals with visited sequence output.
+- **Balanced vs. Skewed** BST presets to illustrate O(log N) vs. O(N) height degradation, a complete **Big-O Complexity Reference Table**, and a CS quiz.
 
-4. **Data Structures & Algorithms Visualizer (`/ds-visualizer`)**
-   - Step-by-step animated operations (Insert, Delete/Clear, Search) for **Arrays**, **Stacks (LIFO)**, **Queues (FIFO)**, **Linked Lists**, and **Binary Search Trees (BST)**.
-   - Built-in time complexity breakdowns and a 5-question CS quiz.
+### 04 · Study Hub (`/study-hub`)
+- Interactive flip-style **Flashcards Deck** (12 cards across Biology, Physics, and Computer Science) with subject filters, hints, shuffling, and mastery tracking.
+- Built-in **Pomodoro Focus Timer** (25-minute study / 5-minute break modes).
+- Consolidated **STEM Equation & Reference Sheet** for fast exam revision.
 
-5. **Learning Dashboard & AI Study Tutor (`/dashboard`)**
-   - Personalized study roadmap, automated weakness detection and revision flashcards based on actual quiz attempts, badge showcase, and quiz history table.
-   - Floating **AI Study Tutor** drawer accessible from every page with Text-to-Speech output and browser Speech-to-Text voice input.
+### 05 · Progress Dashboard (`/dashboard`) & Lab Tutor
+- Tracks level, XP, active streak, quiz attempts, badges, and weak-area revision notes in browser `localStorage` (with a **Reset Data** control for live demonstrations).
+- Collapsible **Lab Tutor** drawer accessible from every page with Text-to-Speech reading and optional browser Speech-to-Text input.
 
 ---
 
 ## Tech Stack
 
-- **Framework:** Next.js 16 (App Router, Static Export via `output: "export"`)
-- **Language & Styling:** TypeScript, Tailwind CSS v4
-- **State & Storage:** Zustand + Browser `localStorage`
-- **Visualizations:** Three.js (`@react-three/fiber`, `@react-three/drei`), Recharts, Lucide Icons
-- **Hosting:** Vercel (Static CDN deployment)
+- **Framework:** Next.js 16 (App Router, static export via `output: "export"`)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4 with custom archival-paper editorial theme (`Newsreader`, `IBM Plex Sans`, `IBM Plex Mono`)
+- **3D & Charts:** Three.js (`@react-three/fiber`, `@react-three/drei`), Recharts, Lucide Icons
+- **State & Storage:** Zustand + `localStorage`
+- **Hosting:** Vercel
 
 ---
 
-## Project Structure
-
-```text
-ai-scienceverse-fyp/
-├── src/
-│   ├── app/
-│   │   ├── cell-explorer/     # Module 1: 3D Biology Cell Explorer
-│   │   ├── physics-lab/       # Module 2: Physics Lab Simulator
-│   │   ├── ds-visualizer/     # Module 3: Data Structures & Algorithms Visualizer
-│   │   ├── dashboard/         # Progress dashboard, roadmap & badges
-│   │   ├── globals.css        # Clean minimal academic light theme
-│   │   ├── layout.tsx         # Root metadata & layout
-│   │   └── page.tsx           # Direct platform overview
-│   ├── components/
-│   │   ├── AITutorPanel.tsx   # Floating AI Study Tutor with TTS/STT
-│   │   ├── Cell3DCanvas.tsx   # Three.js cell model + 2D fallback
-│   │   └── Header.tsx         # Sticky navigation & progress indicator
-│   ├── lib/
-│   │   └── scienceverseData.ts # Quiz bank, badges & client-side AI engine
-│   └── store/
-│       └── useStore.ts        # Zustand store persisted to localStorage
-├── deliverables/              # Supporting project documentation
-├── next.config.ts             # Static export config for Vercel
-└── package.json
-```
-
----
-
-## Run Locally
+## Running Locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Visit `http://localhost:3000`.
 
-### Static Production Build
+### Production Build
 
 ```bash
 npm run build
 ```
 
-Static assets are generated in `out/` and deployed automatically on Vercel.
+Static output is exported to `out/` and deployed directly to Vercel on pushes to `main`.
+
+---
+
+## Repository Structure
+
+```text
+ai-scienceverse-fyp/
+├── src/
+│   ├── app/
+│   │   ├── cell-explorer/      # Lab 01: Animal & Plant 3D Cell Explorer
+│   │   ├── physics-lab/        # Lab 02: Mechanics Simulator & Run Logger
+│   │   ├── ds-visualizer/      # Lab 03: DS Visualizer, Traversals & Big-O
+│   │   ├── study-hub/          # Flashcards, Focus Timer & Formula Sheet
+│   │   ├── dashboard/          # Progress, Badges & Quiz Attempt Log
+│   │   ├── globals.css         # Typography & editorial theme tokens
+│   │   ├── layout.tsx          # Root layout & metadata
+│   │   └── page.tsx            # Handbook overview & module index
+│   ├── components/
+│   │   ├── AITutorPanel.tsx    # Collapsible Lab Tutor drawer (TTS/STT)
+│   │   ├── Cell3DCanvas.tsx    # Three.js Animal/Plant cell + 2D fallback
+│   │   └── Header.tsx          # Masthead navigation bar
+│   ├── lib/
+│   │   └── scienceverseData.ts # Quizzes, flashcards, formulas, matrices & tutor engine
+│   └── store/
+│       └── useStore.ts         # Local browser progress store
+├── deliverables/               # Supporting project documentation
+├── next.config.ts              # Static export & dev indicator config
+└── package.json
+```

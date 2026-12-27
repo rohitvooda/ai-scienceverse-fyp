@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI ScienceVerse — Interactive STEM Learning Platform",
+  title: "AI ScienceVerse — Interactive STEM Lab Notebook",
   description:
-    "Final Year Project: An interactive browser-based STEM learning platform featuring a 3D Cell Explorer, Physics Lab Simulator, Data Structures Visualizer, and AI Study Tutor.",
+    "An interactive browser-based learning handbook covering Cell Biology, Classical Mechanics, and Data Structures with live simulations, flashcards, and quizzes.",
   keywords:
-    "AI ScienceVerse, Final Year Project, STEM learning platform, 3D cell explorer, physics simulator, data structures visualizer, interactive education",
+    "AI ScienceVerse, STEM learning, 3D cell explorer, physics simulator, data structures visualizer, interactive textbook",
 };
 
 export default function RootLayout({
@@ -16,7 +16,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-slate-50 text-slate-900">
+      <body className="min-h-screen bg-[#f6f4ef] text-[#18181b]">
         {children}
       </body>
     </html>

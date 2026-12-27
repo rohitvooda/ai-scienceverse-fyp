@@ -1,91 +1,111 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --surface: #ffffff;
-  --foreground: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-space: 'Space Grotesk', 'Inter', sans-serif;
+  --bg-paper: #f6f4ef;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eeebe4;
+  --ink-primary: #18181b;
+  --ink-secondary: #4a4a50;
+  --ink-muted: #71717a;
+  --rule: #d8d4ca;
+  --rule-light: #e7e4dc;
+  --accent-navy: #1b365d;
+  --accent-navy-hover: #132744;
+  --accent-bio: #265947;
+  --accent-phys: #234e70;
+  --accent-cs: #5c3d2e;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Newsreader', Georgia, Cambria, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 html,
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-.font-space {
-  font-family: var(--font-space);
+.font-serif-display {
+  font-family: var(--font-serif);
 }
 
-/* Academic surface utility */
-.academic-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+.font-mono-tech {
+  font-family: var(--font-mono);
 }
 
-.academic-card-interactive:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
-  transform: translateY(-1px);
+/* Editorial flat surface with crisp hairline rule */
+.sheet {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
 }
 
-/* Subtle range input polish */
-input[type="range"].academic-slider {
+.sheet-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--rule-light);
+  border-radius: 6px;
+}
+
+/* Hairline section rule */
+.rule-b {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rule-t {
+  border-top: 1px solid var(--rule);
+}
+
+/* Restrained range slider */
+input[type="range"].lab-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 6px;
-  border-radius: 9999px;
-  background: #e2e8f0;
+  height: 4px;
+  border-radius: 2px;
+  background: #d8d4ca;
   outline: none;
 }
 
-input[type="range"].academic-slider::-webkit-slider-thumb {
+input[type="range"].lab-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 9999px;
-  background: #0284c7;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #1b365d;
   border: 2px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 0 0 1px #1b365d;
   cursor: pointer;
 }
 
-input[type="range"].academic-slider::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 9999px;
-  background: #0284c7;
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #1b365d;
   border: 2px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 0 0 1px #1b365d;
   cursor: pointer;
 }
 
-/* Subtle scrollbar */
+/* Clean scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--bg-paper);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
+  background: #c7c2b6;
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a39d8f;
 }
