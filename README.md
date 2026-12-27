@@ -95,6 +95,7 @@ ai-scienceverse-fyp/
 
 ## Project Documentation (`deliverables/`)
 
+- **[Complete Word Document (`.docx`)](deliverables/AI_ScienceVerse_Final_Year_Project_Documentation.docx)** — All chapters, tables, demo script, slide outline, and viva Q&A combined into one ready-to-submit report.
 - [Full Project Report](deliverables/full_project_report.md) — Abstract, problem statement, architecture, module specs, testing & conclusion.
 - [Architecture Diagram](deliverables/architecture_diagram.md) — Static JAMstack architecture, route map & component hierarchy.
 - [Client-Side Data Schema](deliverables/data_schema.md) — `localStorage` model, quiz/flashcard structures & XP progression rules.
